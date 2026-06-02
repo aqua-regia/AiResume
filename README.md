@@ -2,6 +2,20 @@
 
 Tailor your LaTeX resume per job: paste a JD, get analysis, generate `resume_<company>_<role>.tex` + PDF, track applications in SQLite.
 
+## Screenshots
+
+### Discover / job feed
+
+![Discover and job feed UI](assets/ui-discover.png)
+
+### Resume workspace
+
+![Resume workspace UI](assets/ui-workspace.png)
+
+### Metrics dashboard
+
+![Metrics dashboard UI](assets/ui-metrics.png)
+
 ## Repo layout
 
 ```
