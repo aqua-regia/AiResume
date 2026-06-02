@@ -1,0 +1,7 @@
+USER REQUEST / POINTERS:
+{{instructions}}
+
+CURRENT BASE RESUME LATEX:
+{{resume}}
+
+Rewrite and return the full updated LaTeX file.

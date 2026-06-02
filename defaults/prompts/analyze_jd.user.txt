@@ -1,0 +1,65 @@
+Company: {{company}}
+Role: {{role}}
+
+CANDIDATE PROFILE (hard constraints — use for match_score, gaps, can_apply):
+{{candidate_profile}}
+
+JOB POSTING:
+{{jd}}
+
+CANDIDATE RESUME (LaTeX — only claim what appears here):
+{{resume}}
+
+Return JSON:
+{
+  "is_engineering_role": true,
+  "role_type": "backend|frontend|fullstack|platform|devops|sre|infraops|ml|not_engineering|unclear",
+  "can_apply": "yes|no|maybe",
+  "apply_summary": "one honest sentence for the candidate",
+  "apply_blockers": ["only things that would realistically stop this candidate applying"],
+  "match_score": 0,
+  "match_label": "6-10 word fit summary, e.g. Strong Go/K8s, weak on Rust",
+  "match_tone": "good",
+  "score_drivers_down": ["specific gap or mismatch that lowers score — max 5"],
+  "score_drivers_up": ["specific resume evidence that raises score — max 5"],
+  "stack": [{"name": "Tool or language", "id": "lowercase_id", "status": "have|partial|gap", "note": "why partial or gap"}],
+  "skill_match_percentage": 0,
+  "direct_skill_match_percentage": 0,
+  "have": ["clear matches from resume"],
+  "partial_matches": ["close but not same, e.g. Flask vs FastAPI — only if resume supports it"],
+  "gaps": ["what the role needs that the resume does not show"],
+  "hard_requirements": [{"text": "specific requirement", "status": "meets|partial|gap|verify"}],
+  "resume_boosters": ["one-line resume edit to raise score, max 3, no fluff"],
+  "your_strengths_not_in_jd": ["resume strengths the JD did not ask for"],
+  "required_stack": [{"id": "python", "label": "Python"}],
+  "matched_keywords_for_resume": ["lowercase tags for tailoring: python, go, aws, ..."],
+  "languages": [{"name": "Python", "likely_hard_requirement": true}],
+  "sections": [
+    {"id": "role", "title": "Role", "bullets": []},
+    {"id": "apply", "title": "Apply?", "bullets": []},
+    {"id": "match", "title": "Matching", "bullets": ["only resume↔JD overlaps, max 4"]},
+    {"id": "gaps", "title": "Missing / lowers score", "bullets": ["only gaps that hurt fit, max 4"]},
+    {"id": "logistics", "title": "Location & relocation", "bullets": []}
+  ],
+  "aws_mentioned": false,
+  "is_crypto_web3": false,
+  "is_founding_engineer_role": false,
+  "protobuf_or_grpc": false
+}
+
+Intent:
+- Apply CANDIDATE PROFILE strictly: penalize Java/Rust/C++/React/QA requirements; boost Python/Go/TS/AWS/backend
+- match_score: 0-100 honest overlap for THIS candidate (profile + resume), not generic "role fit"
+- Job title is a hard scoring signal. If the title says DevOps, InfraOps, SRE, Cloud Infrastructure, or Accelerator/Graduate/Junior, score it as that role even if some tools overlap.
+- Binance Accelerator Program / DevOps Engineer / InfraOps style titles are not target senior backend/staff software engineering roles; cap ≤30-35 unless backend feature/API/service design is explicit.
+- Pure DevOps/InfraOps/SRE jobs (Linux admin, Kubernetes ops, on-call, WAF/network policy, Bash, infra operations) are not target backend roles. If there is no backend feature/API/service design work, cap score ≤45 even when AWS/Kubernetes/Python match.
+- **Scoring caps (mandatory):** one required language/tool gap → score ≤ 42; two+ language gaps → ≤ 30; location mismatch → ≤ 50 (≤ 28 if also language gaps); never 70+ with required language status=gap
+- stack: list every must-have language from the JD; Kotlin/Java/Node/Rust/C++ as gap if not on resume (not partial)
+- skill_match_percentage: estimate required-skill coverage using direct matches plus small credit for true adjacent matches
+- direct_skill_match_percentage: only exact/clear resume matches, no adjacent credit
+- partial_matches: include adjacent transferable evidence when honest, e.g. Redis/Kafka, Flask/FastAPI, ECS/Kubernetes; this can raise score slightly but never override hard language/title caps
+- score_drivers_down: lead with language/tool/location mismatches that cap the score
+- score_drivers_up: what is already strong on the resume for this JD
+- sections: max 4 bullets per section, each ≤12 words; skip empty sections
+- apply_blockers: only clear blockers; empty array if none
+- No generic JD copy in any field

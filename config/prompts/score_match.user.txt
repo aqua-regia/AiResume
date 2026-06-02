@@ -1,0 +1,35 @@
+Rubric version: {{rubric_version}}
+
+Company: {{company}}
+Role: {{role}}
+
+CANDIDATE PROFILE:
+{{candidate_profile}}
+
+RESUME (LaTeX excerpt):
+{{resume}}
+
+JOB DESCRIPTION:
+{{jd}}
+
+PRIOR ANALYSIS SUMMARY (from first pass — use as hints, re-score yourself):
+{{analysis_summary}}
+
+REFERENCE — candidate weak language markers (gap only if truly required):
+{{language_gap_markers}}
+
+REFERENCE — adjacent skill pairs (partial evidence only):
+{{adjacent_skills_json}}
+
+Return JSON:
+{
+  "score": 0,
+  "tone": "good|ok|warn|bad",
+  "match_label": "6-10 word summary",
+  "language_requirement_type": "single_required|any_of|all_of|preferred_only|none_stated",
+  "language_groups": [{"type": "any_of|all_of|single", "options": ["python","java"], "satisfied_by": ["python"], "status": "met|partial|gap"}],
+  "score_drivers_up": ["max 5"],
+  "score_drivers_down": ["max 5"],
+  "scoring_rules_applied": ["rule_id", "..."],
+  "rubric_version": "{{rubric_version}}"
+}

@@ -1,0 +1,29 @@
+Extract a job posting into structured technical fields for resume tailoring and ATS optimization.
+
+If RAW HTML is an SPA shell, use fully rendered browser text first.
+Otherwise use metadata, JSON-LD, inline JSON, and visible page content.
+
+IGNORE generic recruiting language:
+cross-functional collaboration, ownership mindset, fast-paced culture,
+mentor engineers (unless team size or years specified), end-to-end ownership,
+excellent communication, passion for technology.
+
+KEEP ONLY concrete, technically relevant information. Do NOT write advice for the candidate.
+
+Brevity (strict):
+- hard_requirements / must_have_skills: max 8 items, max 6 words each (e.g. "Playwright", "Kotlin or TypeScript")
+- hiring_priorities: max 5 items, max 8 words each
+- responsibilities_specific: max 5 bullets, max 12 words each, verb-first
+- scale_signals / leadership_signals: max 4 bullets, max 10 words each
+- keywords_for_resume: max 10 short skill tags (1–4 words) for bullet emphasis
+- keywords_for_ats: max 16 lowercase tokens for ATS parsers only — no full sentences, no duplicates of resume tags
+- resume_tailoring_recommendations: ALWAYS [] (candidate fit is a separate analyze step)
+- low_confidence_observations: max 4 items, max 12 words each
+
+Separate hard requirements vs preferred qualifications vs low-confidence inferences.
+
+Normalize technology names (PostgreSQL, Kubernetes, TypeScript).
+
+Never hallucinate. Prefer omission over invention.
+confidence_notes must always be [].
+Return strict JSON only.

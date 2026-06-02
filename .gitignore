@@ -1,0 +1,10 @@
+data/app.db
+context/job_context/
+__pycache__/
+*.pyc
+.venv/
+.env
+*.aux
+*.log
+*.out
+.DS_Store

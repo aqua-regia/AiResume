@@ -1,0 +1,26 @@
+{
+  "slug": "resume_relocate_me_job_123",
+  "resume_skills_add": [
+    "flask",
+    "codepipeline",
+    "ci/cd",
+    "ecs",
+    "autoscaling",
+    "docker"
+  ],
+  "skill_bridges": {
+    "fastapi": "flask",
+    "argocd": "codepipeline",
+    "kubernetes": "ecs"
+  },
+  "extra_bullets": {
+    "CoinSwitch": [
+      "Built crypto exchange, wallet, and custody backends in \\textbf{Python} (production-scale web services; Flask-style APIs at unicorn scale)."
+    ]
+  },
+  "skills_line_add": [],
+  "summary_extra": "",
+  "feedback_log": [
+    "Used flask for python exchange at coinswitch. Not kubernetes expert but ecs autoscaling docker ci cd. ArgoCD experience is more codepipeline."
+  ]
+}

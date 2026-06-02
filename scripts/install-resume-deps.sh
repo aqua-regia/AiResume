@@ -19,21 +19,15 @@ echo "Updating tlmgr (may ask for your password)…"
 sudo tlmgr update --self
 
 echo "Installing packages used by this resume template…"
-# tex-gyre ships tgheros.sty (\usepackage{tgheros}); the old standalone
-# "tgheros" tlmgr package is gone in TeX Live 2026+.
 sudo tlmgr install \
   preprint \
   titlesec \
   marvosym \
   enumitem \
   hyperref \
-  fancyhdr \
   babel-english \
   tools \
-  fontawesome5 \
-  fira \
-  fontaxes \
-  tex-gyre \
+  lm \
   xcolor
 
 echo "Done. Run: ./scripts/compile-resume.sh"

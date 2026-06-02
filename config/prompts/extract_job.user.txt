@@ -1,0 +1,66 @@
+Job posting URL: {{url}}
+
+PAGE METADATA (title, meta, JSON-LD, RENDERED PAGE TEXT when present — prefer rendered text over empty SPA HTML):
+{{html_metadata}}
+
+RAW HTML:
+{{html}}
+
+Return JSON matching this schema exactly (all keys required; use [] or "" or null when unknown):
+{
+  "company": "",
+  "job_title": "",
+  "location": "",
+  "remote_type": "",
+  "employment_type": "",
+  "seniority": "",
+  "years_experience_required": {
+    "min": null,
+    "preferred": null
+  },
+  "hard_requirements": [],
+  "preferred_qualifications": [],
+  "must_have_skills": [],
+  "nice_to_have_skills": [],
+  "low_confidence_observations": [],
+  "languages": [],
+  "frameworks": [],
+  "databases": [],
+  "cloud": [],
+  "infra_devops": [],
+  "messaging_streaming": [],
+  "observability": [],
+  "testing": [],
+  "security": [],
+  "architectural_patterns": [],
+  "domain_expertise": [],
+  "domain_category": "",
+  "engineering_specialization": "",
+  "responsibilities_specific": [],
+  "scale_signals": [],
+  "leadership_signals": [],
+  "education_requirements": [],
+  "visa_sponsorship": null,
+  "hiring_priorities": [],
+  "operational_maturity_signals": [],
+  "keywords_for_resume": [],
+  "keywords_for_ats": [],
+  "resume_tailoring_recommendations": [],
+  "compensation": {
+    "currency": null,
+    "min": null,
+    "max": null
+  },
+  "confidence_notes": []
+}
+
+Rules:
+- Populate hard_requirements AND must_have_skills with the same short must-haves (max 6 words each).
+- Populate preferred_qualifications AND nice_to_have_skills with the same optional items (max 6 words each).
+- keywords_for_resume: skill tags only (e.g. "playwright", "kotlin", "ci/cd") — NOT sentences.
+- keywords_for_ats: single tokens or acronyms (e.g. "playwright", "kotlin", "github actions") — must not repeat the same phrases as keywords_for_resume.
+- resume_tailoring_recommendations: ALWAYS [] — never candidate advice in this step.
+- responsibilities_specific: max 5 bullets, max 12 words each — concrete tech work only.
+- hiring_priorities: max 5 short phrases, not paragraphs.
+- Classify tools into languages / frameworks / databases / cloud / testing arrays.
+- confidence_notes: ALWAYS [].

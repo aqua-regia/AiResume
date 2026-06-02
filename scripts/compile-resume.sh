@@ -5,12 +5,12 @@
 #
 # Usage:
 #   ./scripts/compile-resume.sh <name>
-#   ./scripts/compile-resume.sh resume          # latex_resume/resume.tex → pdf_resume/resume.pdf
-#   ./scripts/compile-resume.sh resume.tex      # same
-#   USE_DOCKER=1 ./scripts/compile-resume.sh resume   # if Docker is running (no local TeX)
+#   ./scripts/compile-resume.sh resume          # base/resume.tex → pdf_resume/resume.pdf
+#   ./scripts/compile-resume.sh --variant <slug>   # variants/latex/<slug>.tex → variants/pdf/<slug>.pdf
+#   USE_DOCKER=1 ./scripts/compile-resume.sh resume
 #
-# Put your .tex sources only in:  <repo>/latex_resume/
-# PDFs are written only to:       <repo>/pdf_resume/
+# Base:     <repo>/base/resume.tex  (also latex_resume/resume.tex)
+# Variants: <repo>/variants/latex/  →  <repo>/variants/pdf/
 #
 # Local TeX: install BasicTeX or MacTeX, then ensure pdflatex is on PATH
 #   brew install --cask basictex
@@ -19,14 +19,19 @@
 
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+VARIANT_MODE=0
 LATEX_DIR="$ROOT/latex_resume"
 PDF_DIR="$ROOT/pdf_resume"
 
+if [[ "${1:-}" == "--variant" ]]; then
+  VARIANT_MODE=1
+  shift
+  LATEX_DIR="$ROOT/variants/latex"
+  PDF_DIR="$ROOT/variants/pdf"
+fi
+
 if [[ $# -lt 1 ]] || [[ -z "${1:-}" ]]; then
-  echo "usage: $0 <name>" >&2
-  echo "  Reads:  $LATEX_DIR/<name>.tex" >&2
-  echo "  Writes: $PDF_DIR/<name>.pdf" >&2
-  echo "examples:  $0 resume    $0 resume.tex" >&2
+  echo "usage: $0 <name> | $0 --variant <slug>" >&2
   exit 1
 fi
 
@@ -37,8 +42,14 @@ if [[ "$BASE" == "." ]] || [[ "$BASE" == ".." ]]; then
   exit 1
 fi
 
-TEX_SRC="$LATEX_DIR/$BASE.tex"
-PDF_DEST="$PDF_DIR/$BASE.pdf"
+if [[ "$VARIANT_MODE" == "0" ]] && [[ "$BASE" == "resume" ]] && [[ -f "$ROOT/base/resume.tex" ]]; then
+  TEX_SRC="$ROOT/base/resume.tex"
+  mkdir -p "$ROOT/pdf_resume"
+  PDF_DEST="$ROOT/pdf_resume/$BASE.pdf"
+else
+  TEX_SRC="$LATEX_DIR/$BASE.tex"
+  PDF_DEST="$PDF_DIR/$BASE.pdf"
+fi
 
 mkdir -p "$LATEX_DIR" "$PDF_DIR"
 
@@ -85,9 +96,6 @@ run_pdflatex_in_tmp() {
     echo "Hints (BasicTeX often needs extra packages):" >&2
     if grep -q "fullpage.sty' not found" "$cap" 2>/dev/null; then
       echo "  fullpage.sty →  sudo tlmgr install preprint" >&2
-    fi
-    if grep -q "fontaxes.sty' not found" "$cap" 2>/dev/null; then
-      echo "  fontaxes.sty →  sudo tlmgr install fontaxes   # needed by FiraMono" >&2
     fi
     echo "  Or install the full set for this repo:  bash \"$ROOT/scripts/install-resume-deps.sh\"" >&2
     exit 1
@@ -175,10 +183,10 @@ fi
 
 echo "Built: $PDF_DEST ($TEX_SRC → $PDF_DEST)"
 
-if [[ "$(uname)" == "Darwin" ]]; then
-  open "$PDF_DEST"
-elif command -v xdg-open >/dev/null 2>&1; then
-  xdg-open "$PDF_DEST"
-else
-  echo "Open the PDF manually in your viewer."
+if [[ "${OPEN_PDF:-1}" == "1" ]]; then
+  if [[ "$(uname)" == "Darwin" ]]; then
+    open "$PDF_DEST" 2>/dev/null || true
+  elif command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$PDF_DEST" 2>/dev/null || true
+  fi
 fi

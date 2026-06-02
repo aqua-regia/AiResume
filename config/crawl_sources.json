@@ -1,0 +1,146 @@
+[
+  {
+    "id": "relocate-me",
+    "company": "relocate.me",
+    "type": "generic_html",
+    "board": "https://relocate.me/international-jobs?page=2",
+    "category": "job_board",
+    "enabled": true,
+    "note": "International tech jobs with relocation \u2014 /international-jobs",
+    "max_pages": 8
+  },
+  {
+    "id": "web3-career",
+    "company": "web3.career",
+    "type": "web3_career",
+    "board": "https://web3.career/backend-jobs?page=2",
+    "category": "job_board",
+    "enabled": true,
+    "note": "Backend/Web3 software categories \u2014 paginates through listing pages",
+    "max_pages": 50,
+    "categories": "backend-jobs,blockchain-jobs,web3-jobs,defi-jobs"
+  },
+  {
+    "id": "web3vacancy",
+    "company": "Web3Vacancy",
+    "type": "generic_html",
+    "board": "https://web3vacancy.com/jobs",
+    "category": "job_board",
+    "enabled": true,
+    "note": "Crypto/backend listings via generic crawler",
+    "max_pages": 10,
+    "link_include": "/jobs/,/job/"
+  },
+  {
+    "id": "findweb3-engineering",
+    "company": "FindWeb3 Engineering Jobs",
+    "type": "generic_html",
+    "board": "https://findweb3.com/jobs/engineering",
+    "category": "job_board",
+    "enabled": true,
+    "note": "Selected FindWeb3 categories: engineering, nft, dao, metaverse, crypto, gaming, blockchain",
+    "max_pages": 10,
+    "link_include": "/job/"
+  },
+  {
+    "id": "crypto-jobs-rss",
+    "company": "Crypto.jobs",
+    "type": "generic_html",
+    "board": "https://crypto.jobs/jobs?search=backend&location=",
+    "category": "job_board",
+    "enabled": true,
+    "note": "RSS feed filtered to backend/platform engineering titles",
+    "link_include": "/jobs/"
+  },
+  {
+    "id": "remote3",
+    "company": "Remote3",
+    "type": "generic_html",
+    "board": "https://www.remote3.co/remote-web3-jobs?page=2",
+    "category": "job_board",
+    "enabled": true,
+    "note": "Remote3 tech/web3 pages only; non-tech categories ignored",
+    "max_pages": 10,
+    "link_include": "/remote-jobs/",
+    "link_exclude": "/jobs/pr-jobs,/jobs/customer-support-jobs,/jobs/sales-jobs,/jobs/marketing-jobs,/jobs/hr-jobs,/jobs/social-media-manager-jobs,/jobs/project-manager-jobs,/jobs/seo-jobs,/jobs/design-jobs,/jobs/finance-jobs,/jobs/copywriting-jobs,/jobs/legal-jobs,/jobs/ux-researcher-jobs,/jobs/ui-designer-jobs"
+  },
+  {
+    "id": "sailonchain",
+    "company": "SailOnchain",
+    "type": "generic_html",
+    "board": "https://sailonchain.com/jobs/category/engineering",
+    "category": "job_board",
+    "enabled": true,
+    "note": "Engineering and technical skill pages only; non-engineering categories ignored",
+    "max_pages": 10,
+    "link_include": "/jobs/",
+    "link_exclude": "/jobs/category/marketing,/jobs/category/product-management,/jobs/category/business-development,/jobs/location/,/jobs/level/,/jobs/skill/"
+  },
+  {
+    "id": "remoteok",
+    "company": "Remote OK",
+    "type": "generic_html",
+    "board": "https://remoteok.com/remote-defi-jobs?location=Worldwide",
+    "category": "job_board",
+    "enabled": true,
+    "note": "Remote OK keyword pages: defi, web3, blockchain, python, backend",
+    "max_pages": 3,
+    "link_include": ""
+  },
+  {
+    "id": "we-work-remotely",
+    "company": "We Work Remotely",
+    "type": "generic_html",
+    "board": "https://weworkremotely.com/categories/remote-programming-jobs",
+    "category": "job_board",
+    "enabled": true,
+    "note": "Optional broad remote platform",
+    "max_pages": 3,
+    "link_include": "/remote-jobs/"
+  },
+  {
+    "id": "himalayas",
+    "company": "Himalayas",
+    "type": "generic_html",
+    "board": "https://himalayas.app/jobs/python?page=2",
+    "category": "job_board",
+    "enabled": true,
+    "note": "Optional broad remote platform",
+    "max_pages": 3,
+    "link_include": "/companies/",
+    "link_exclude": "/ai-,/remote-work-statistics/"
+  },
+  {
+    "id": "yc-work-at-startup",
+    "company": "Y Combinator Work at a Startup",
+    "type": "generic_html",
+    "board": "https://www.ycombinator.com/jobs",
+    "category": "job_board",
+    "enabled": true,
+    "note": "Optional broad startup platform",
+    "max_pages": 3,
+    "link_include": "/companies/"
+  },
+  {
+    "id": "simplyhired-co-in-generic-html-https-www-simplyhired-co-in-search-q-google-block",
+    "company": "simplyhired.co.in",
+    "type": "generic_html",
+    "board": "https://www.simplyhired.co.in/search?q=backend&l=remote",
+    "category": "job_board",
+    "enabled": true,
+    "note": "Added from URL input",
+    "max_pages": 10
+  },
+  {
+    "id": "laborx-portal",
+    "company": "LaborX",
+    "type": "generic_html",
+    "board": "https://laborx.com/?role=2&title=backend&page=1",
+    "category": "job_board",
+    "enabled": true,
+    "note": "Added from URL input",
+    "max_pages": 10,
+    "link_include": "/vacancies/",
+    "link_exclude": "/jobs/"
+  }
+]

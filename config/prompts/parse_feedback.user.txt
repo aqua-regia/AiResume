@@ -1,0 +1,20 @@
+Company: {{company}}
+Role: {{role}}
+
+JOB POSTING (for relevance):
+{{jd}}
+
+CANDIDATE RESUME (do not contradict):
+{{resume}}
+
+Feedback:
+{{feedback}}
+
+Return JSON:
+{
+  "resume_skills_add": [],
+  "skill_bridges": {"jd_term": "resume_equivalent"},
+  "extra_bullets": {"CoinSwitch": ["latex bullet text"]},
+  "skills_line_add": [],
+  "summary_extra": ""
+}

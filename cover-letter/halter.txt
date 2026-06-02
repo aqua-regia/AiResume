@@ -1,0 +1,77 @@
+Dear Halter hiring team,
+
+
+I am writing to apply for the Senior Engineers – Product & Engineering role in Auckland.
+
+What drew me first is the problem itself: software that has to work in a paddock at 5am in the rain, not only in a browser tab. I am drawn to niche domains where the stakes are real and you can get attached to what you are building, because you know it helps someone do their job better. Halter's mission—farmers, grazing, and animals in the physical world—is exactly that kind of work.
+
+I joined CoinSwitch as a founding engineer with almost no experience owning production systems. Over four years I grew into owning the full production footprint: AWS account access, scaling databases, production deploys, security groups, VPC changes, and the code behind it. I worked directly with the CTO and CEO as we went from zero to 25 million plus customers, without a product manager. I listened to what the business and customers needed, shipped quickly, and iterated every day, including reading Slack channels to understand what users were struggling with.
+
+When horizontal scaling stalled because PostgreSQL connection fan-in capped our primary—on the order of 21,000 upstream sessions from the ECS fleet—the CTO asked me to own it after weeks of investigation by senior engineers. In about a week I diagnosed process-per-connection across the fleet, shipped a custom proxy, and cut connections to roughly 500. That unblocked scale-out and became the company-wide approach for database access.
+
+I care about the customer outcome, not only clean code. In my current role as backend team lead at KelpDAO, I have pushed AI adoption across parts of the development pipeline and use it extensively myself. Work that used to take weeks often ships in days, so the team can focus on harder design, reliability, and domain problems. I lead the backend team as the most senior engineer through design reviews, code reviews, and generous context-sharing.
+
+I prefer smaller companies where decisions happen quickly, feedback turns into changes quickly, and people stay adaptable. When I need to understand a system, I read the code first, not only documentation.
+
+Alongside building features, I owned CoinSwitch's AWS estate: scaling ECS, managing and upgrading databases with minimal downtime, caching, moving logic into Step Functions workflows, deploying and upgrading Lambdas, and improving security through security groups and VPC settings. I like owning everything related to technology, not just application code. That maps well to Halter's reality—hardware constraints, flaky rural connectivity, and platform work that must scale without the seams showing.
+
+I hold a Bachelor's degree in Computer Science from Tezpur University, one of India's strong government universities.
+
+I would like to bring founding-scale ownership, backend and platform depth, and a habit of learning the domain—including time on farm—to a team that out-thinks, out-works, and out-cares. I am excited about Auckland, your office-first culture, and relocation support. I would welcome a conversation about where I can add the most leverage, whether backend or platform.
+
+Thank you for considering my application. My CV is attached, and I would be glad to speak with you.
+
+
+Sincerely,
+
+
+Syed Hassan Ashraf
+Dear Halter hiring team,
+
+
+I am writing to apply for the Senior Engineers – Product & Engineering role in Auckland.
+
+What drew me first is the problem itself.
+I am drawn to niche domains where the stakes are real and you can get attached to what you are building, because you know it helps someone do their job better. 
+Halter's mission—farmers, grazing, and animals in the physical world—is exactly that kind of work.
+
+I joined CoinSwitch as a founding engineer with almost no experience owning production systems. 
+Over four years I grew into owning the full production footprint: AWS account access, scaling databases, production deploys, 
+security groups, VPC changes, and the code behind it. I worked directly with the CTO and CEO as we went from zero to 25 million plus customers, 
+without a product manager. I listened to what the business and customers needed, shipped quickly, and iterated every day, 
+including reading Slack channels to understand what users were struggling with.
+
+When horizontal scaling stalled because PostgreSQL connection fan-in capped our primary—on the order of 21,000 upstream sessions from the 
+ECS fleet—the CTO asked me to own it after weeks of investigation by senior engineers. 
+In about a week I diagnosed process-per-connection across the fleet, shipped a custom proxy, and cut connections to roughly 500. 
+That unblocked scale-out and became the company-wide approach for database access.
+
+I care about the customer outcome, not only clean code. In my current role as backend team lead at KelpDAO, 
+I have pushed AI adoption across parts of the development pipeline and use it extensively myself. 
+Work that used to take weeks often ships in days, so the team can focus on harder design, reliability, and domain problems. 
+
+I lead the backend team as the most senior engineer through design reviews, code reviews, and generous context-sharing.
+
+I prefer smaller companies where decisions happen quickly, feedback turns into changes quickly, and people stay adaptable. 
+When I need to understand a system, I read the code first, not only documentation.
+
+Alongside building features, I owned CoinSwitch's AWS estate: scaling ECS, managing and upgrading databases with minimal downtime, 
+caching, moving logic into Step Functions workflows, deploying and upgrading Lambdas, and improving security through security groups and VPC settings. 
+I like owning everything related to technology, not just application code. That maps well to Halter's reality—hardware constraints, 
+flaky rural connectivity, and platform work that must scale without the seams showing.
+
+I hold a Bachelor's degree in Computer Science from Tezpur University, one of India's strong government universities.
+
+I would like to bring founding-scale ownership, backend and platform depth, 
+and a habit of learning the domain—including time on farm—to a team that out-thinks, out-works, and out-cares. 
+
+I am excited about Auckland, your office-first culture, and relocation support. 
+I would welcome a conversation about where I can add the most leverage, whether backend or platform.
+
+Thank you for considering my application. My CV is attached, and I would be glad to speak with you.
+
+
+Sincerely,
+
+
+Syed Hassan Ashraf

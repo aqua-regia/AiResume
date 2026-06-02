@@ -1,0 +1,8 @@
+# Scoring rubric (mandatory — apply after filling stack and gaps)
+
+1. Build `stack` with every JD must-have language and major tool; status must be honest (gap if not on resume).
+2. **Required language gap** (Kotlin, Java, Node.js, Rust, C++, Swift, Ruby, etc. when JD requires): one gap → match_score **≤ 42**; two or more → **≤ 30**. Do not use match_tone "good" or label "Strong" in these cases.
+3. **Multiple technology gaps** (mobile, embedded/IoT, Terraform, observability stack, etc.) → **≤ 45** even if backend/cloud aligns.
+4. **Location mismatch** (JD city/country vs candidate; unrealistic relocation) → subtract 15+; cap **≤ 50**; with any required language gap → **≤ 28**.
+5. **70+** only if all must-have languages are have or defensible partial; backend/AWS overlap does **not** offset missing required languages.
+6. match_label must reflect the biggest blocker (e.g. "Backend fit, missing Kotlin/Node") not generic praise.

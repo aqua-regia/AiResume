@@ -1,0 +1,49 @@
+
+Core Platform & App Infrastructure
+●
+Successfully launched the first iOS version of the React Native app by owning release coordination, testing and
+App Store submissions. Seeing 0 to 1 journey of the app going from 0 to 20M+ users.
+
+Scaled backend infrastructure to 1.2M RPM by implementing multi-layer caching, PgBouncer connection
+pooling, and AWS autoscaling maintaining 99.9% uptime during peak traffic.
+
+Reduced company-wide engineering overhead and improved observability by establishing organization-wide logging,
+metrics, and AWS security standards before a dedicated security team existed.
+Platform Team
+●
+Lead platform pod to increase development velocity, focus on cost saving and resilience; standardized Python & Go
+boilerplate to decreased service setup time; Reduced annual infrastructure cost by $75K by rightsizing instances
+●
+●
+●
+●
+Doubled release throughput by introducing a third QA environment, enabling painfree release testing.
+Mentored team to speed up build time in CI/CD workflows; Led Terraform automation improving resilience.
+Enabled microservice scalability by decomposing a monolithic backend into service boundaries across 5 teams.
+Ensured regulatory compliance by leading AWS region migration from Singapore to Mumbai across 12+ teams
+and 20+ services.
+●
+Improved incident response and system visibility by implementing monitoring standards using Grafana, Elasticsearch,
+and Sentry and mentoring and training teams to adopt them.
+CoinSwitch Global
+●
+●
+●
+Enabled multi-exchange crypto trading by integrating APIs from global exchanges, unlocking new trading pairs.
+Helped open-source crypto wallets to adopt CoinSwitch’s Exchange API-as-a-Service offering for expansion.
+Reduced customer escalations and on-call workload by building a self-healing trade execution engine using Python
+and AWS Step Functions.
+Blockchain Ecosystem (CRUXPay)
+●
+●
+Built open-source React Native and JS SDKs for CRUXPay protocol.
+Integrated CRUXPay into Pillar Wallet(a top open-sourced crypto wallet)
+Other Product Initiatives
+●
+CoinSwitch Wallet - Improved platform competitiveness by integrating 5 more blockchain networks, expanding
+the available asset selection to highest in India.
+●
+CoinSwitch Instant Exchange - Increased revenue by 10%(0.25 BTC/day), garnered 500+ customers &
+organic backlinks increasing reach & trust by building easy to adopt white-label crypto exchange offerings.
+●
+CoinSwitch Social - Increased trading activity 

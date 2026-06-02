@@ -1,0 +1,218 @@
+%-------------------------
+% Resume in LaTeX
+% Author : Syed Hassan Ashraf
+% Tailored variant: resume_bitgo_ops_d09b
+% Keywords: aws, kubernetes, python, go, bash, blockchain, linux, ci/cd, postgresql, redis, dynamodb
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+% ATS: text-based PDF (pdflatex), standard fonts, plain bullets — no icons-only contact
+
+% Colors
+\definecolor{light-grey}{gray}{0.83}
+\definecolor{dark-grey}{gray}{0.3}
+\definecolor{text-grey}{gray}{0.08}
+
+\pagestyle{empty}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{0in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+    \bfseries \vspace{2pt} \raggedright \large
+}{}{0em}{}[\color{light-grey}{\titlerule[2pt]} \vspace{-4pt}]
+
+\color{text-grey}
+
+%-------------------------
+% Custom commands
+
+\newcommand{\resumeItem}[1]{
+  \item\small{{#1 \vspace{-1pt}}}
+}
+
+% Single-column flow (no tabular left/right blocks — safer on Workday-style ATS)
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+  \textbf{#1} \hfill {\color{dark-grey}\small #2} \\
+  \textit{#3}\ifx&#4&\else \hfill {\color{dark-grey}\small #4}\fi \\
+  \vspace{-4pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \vspace{-1pt}\item
+  \textbf{#1}\ifx&#2&\else \hfill {\color{dark-grey}\small #2}\fi \\
+  \vspace{-4pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in, itemsep=3pt, parsep=0pt, label=-]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
+
+\newcommand{\resumeContactSep}{\hspace{4pt}{\color{dark-grey}|}\hspace{4pt}}
+
+%-------------------------------------------
+%%%%%% RESUME STARTS HERE %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+
+\begin{center}
+    \textbf{\Huge Syed Hassan Ashraf} \\[6pt]
+    \small
+    Bengaluru, India%
+    \resumeContactSep
+    +91-7896886682%
+    \resumeContactSep
+    \href{mailto:hassanashraf8888@gmail.com}{hassanashraf8888@gmail.com} \\[4pt]
+    \href{https://linkedin.com/in/syedhassanashraf}{linkedin.com/in/syedhassanashraf}%
+    \resumeContactSep
+    \href{https://github.com/aqua-regia}{github.com/aqua-regia}
+\end{center}
+
+%-----------SUMMARY-----------
+
+\section{Summary}
+
+\small{
+Staff / backend engineer with production \textbf{Go}, \textbf{gRPC}, and \textbf{Protocol Buffers} experience (high-throughput exchange paths at CoinSwitch) plus Python and JavaScript at scale. Founding engineer through 25M+ users; Staff engineer on \textbf{\$2B+ TVL} DeFi infrastructure.
+}
+
+\section{Skills}
+
+\begin{itemize}[leftmargin=0.18in, itemsep=1pt, parsep=0pt, topsep=2pt, label=-]
+
+\item \small{\textbf{Languages \& contracts:} Go, Python, JavaScript, TypeScript, SQL; gRPC, Protocol Buffers.}
+
+\item \small{\textbf{Cloud, reliability \& delivery:} AWS (ECS, autoscaling, RDS/PostgreSQL, Lambda, Step Functions, VPC, security groups); connection pooling; Redis caching; zero-downtime migrations.}
+
+\item \small{\textbf{Data stores, APIs \& on-chain connectivity:} PostgreSQL, DynamoDB, Redis; GraphQL; blockchain indexing, RPC, Merkle-based distribution.}
+
+\item \small{\textbf{Domains:} DeFi, Web3, Ethereum/L2, restaking, vaults, rewards, wallets, custody.}
+
+\end{itemize}
+
+\section{Experience}
+
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{KelpDAO}{Feb 2024 -- Present}
+{Staff Engineer}{}
+
+\resumeItemListStart
+
+\resumeItem{Architected and scaled backend infrastructure for KelpDAO, Kernel, and Kred, supporting \textbf{\$2B+ TVL} across \textbf{27 Layer~2 networks} and \textbf{100+ protocols} on serverless AWS (Lambda, Step Functions, API Gateway, DynamoDB).}
+\resumeItem{Owned institutional vault programs (AgEth, HgEth, \textbf{\$100M+} each); accelerated vault solution design and implementation using \textbf{Cursor} and AI-assisted development for faster iteration and code review.}
+\resumeItem{Leading product engineering for Kred, a permissionless private-credit platform (pilot) with transparent on-chain workflows.}
+\resumeItem{Engineered a Merkle-based off-chain reward distribution system in \textbf{JavaScript/Node.js} for \textbf{400K+ users}, facilitating secure distribution of \textbf{\$50M+} in rewards with real-time on-chain synchronization.}
+\resumeItem{Backend team lead: technical roadmaps, design reviews, delivery ownership, mentoring engineers across Kernel, Kred, and core protocol initiatives.}
+
+\resumeItemListEnd
+
+\resumeSubheading
+{Viacom18 Media Pvt. Ltd.}{Jul 2023 -- Nov 2023}
+{Lead Engineer}{}
+
+\resumeItemListStart
+
+\resumeItem{Led zero-downtime database migration for JioHotstar (220 million+ customers) from Cassandra to ScyllaDB, improving throughput and tail latency on core read paths.}
+\resumeItem{Developed backend services in \textbf{Go} for authentication, user profiles, and subscription workflows (high availability, fault-tolerant read paths).}
+\resumeItem{Built testing environments and automated infrastructure workflows to improve QA and development velocity.}
+
+\resumeItemListEnd
+
+\resumeSubheading
+{CoinSwitch}{Apr 2018 -- May 2023}
+{Senior Software Engineer / Founding Engineer}{Bangalore, India}
+
+\resumeItemListStart
+
+\resumeItem{Architected scalable order execution on \textbf{AWS ECS}, \textbf{ELB/autoscaling}, and Step Functions for high-throughput trading and millions of customer transactions.}
+\resumeItem{Built distributed blockchain node management for 300+ crypto assets with 99.9\% uptime.}
+\resumeItem{Optimized database scalability by 42x, reducing upstream PostgreSQL connections from 21,000 to 500 via a custom proxy and connection pooling—unblocking ECS fleet scale-out.}
+\resumeItem{Owned end-to-end infrastructure—production AWS account, deploy pipelines, databases, VPC/security groups, capacity planning, and scaling across exchange and custody.}
+\resumeItem{Developed high-throughput exchange components in \textbf{Go} using \textbf{Protocol Buffers} and \textbf{gRPC}, including \textbf{matching-engine} integration and low-latency RPC paths for live trading.}
+\resumeItem{Founding Engineer from the earliest stage: helped take CoinSwitch from seed to a \$1.9B unicorn, owning core production systems for the exchange, custody, blockchain platforms, and integrations.}
+
+\resumeItemListEnd
+
+\resumeSubheading
+{MoveInSync}{Aug 2017 -- Mar 2018}
+{Software Developer}{Bangalore, India}
+
+\resumeSubheading
+{Edureka}{Feb 2017 -- Jul 2017}
+{Technical Consultant}{Bangalore, India}
+
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+
+\section{Projects}
+
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{SwarmDo -- Decentralized P2P Wallet Infrastructure}{}
+
+\resumeItemListStart
+
+\resumeItem{Built a peer-to-peer 2-of-3 multisig wallet platform using Hypercore, Hyperbee, and Hyperswarm for decentralized transaction coordination.}
+
+\resumeItem{Integrated Gnosis Safe for secure on-chain execution and multisig wallet operations.}
+
+\resumeItemListEnd
+
+\resumeProjectHeading
+{aiMindMaps}{}
+
+\resumeItemListStart
+
+\resumeItem{Built a self-hosted AI-powered platform generating mind maps, flowcharts, and sequence diagrams from free-form text and source code.}
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+
+\section{Education}
+
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Tezpur University}{2012 -- 2016}
+{Bachelor's Degree in Computer Science}{India}
+
+\resumeSubHeadingListEnd
+
+%-------------------------------------------
+
+\end{document}

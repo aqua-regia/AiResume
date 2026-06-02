@@ -1,0 +1,231 @@
+%-------------------------
+% Resume in LaTeX
+% Author : Syed Hassan Ashraf
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+% ATS: text-based PDF (pdflatex), standard fonts, plain bullets — no icons-only contact
+
+% Colors
+\definecolor{light-grey}{gray}{0.83}
+\definecolor{dark-grey}{gray}{0.3}
+\definecolor{text-grey}{gray}{0.08}
+
+\pagestyle{empty}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{0in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+    \bfseries \vspace{2pt} \raggedright \large
+}{}{0em}{}[\color{light-grey}{\titlerule[2pt]} \vspace{-4pt}]
+
+\color{text-grey}
+
+%-------------------------
+% Custom commands
+
+\newcommand{\resumeItem}[1]{
+  \item\small{{#1 \vspace{-1pt}}}
+}
+
+% Single-column flow (no tabular left/right blocks — safer on Workday-style ATS)
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+  \textbf{#1} \hfill {\color{dark-grey}\small #2} \\
+  \textit{#3}\ifx&#4&\else \hfill {\color{dark-grey}\small #4}\fi \\
+  \vspace{-4pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \vspace{-1pt}\item
+  \textbf{#1}\ifx&#2&\else \hfill {\color{dark-grey}\small #2}\fi \\
+  \vspace{-4pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in, itemsep=3pt, parsep=0pt, label=-]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
+
+\newcommand{\resumeContactSep}{\hspace{4pt}{\color{dark-grey}|}\hspace{4pt}}
+
+%-------------------------------------------
+%%%%%% RESUME STARTS HERE %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+
+\begin{center}
+    \textbf{\Huge Syed Hassan Ashraf} \\[6pt]
+    \small
+    Bengaluru, India%
+    \resumeContactSep
+    +91-7896886682%
+    \resumeContactSep
+    \href{mailto:hassanashraf8888@gmail.com}{hassanashraf8888@gmail.com} \\[4pt]
+    \href{https://linkedin.com/in/syedhassanashraf}{linkedin.com/in/syedhassanashraf}%
+    \resumeContactSep
+    \href{https://github.com/aqua-regia}{github.com/aqua-regia}
+\end{center}
+
+%-----------SUMMARY-----------
+
+\section{Summary}
+
+\small{
+Staff Engineer. \textbf{Founding Engineer} at CoinSwitch: built exchange, wallets, custody, and blockchain integrations through unicorn scale (\$1.9B valuation, 25 million+ customers). At KelpDAO, scaled the protocol past \textbf{\$2B+ TVL} across \textbf{27 Layer~2 networks} and \textbf{100+ protocols}, establishing it among the largest restaking platforms on Ethereum; \textbf{Kred} for transparent, permissionless private credit in payment and trade finance. Strong in distributed systems, on- and off-chain architecture, and technical leadership.
+}
+
+%-----------SKILLS-----------
+
+\section{Skills}
+
+\begin{itemize}[leftmargin=0.18in, itemsep=1pt, parsep=0pt, topsep=2pt, label=-]
+
+\item \small{\textbf{Languages \& contracts:} Python, Golang, TypeScript, SQL, Solidity.}
+
+\item \small{\textbf{Cloud, reliability \& delivery:} AWS (Lambda, ECS, ELB/autoscaling, Step Functions, API Gateway), CodePipeline, CI/CD; fault-tolerant, highly available architectures; observability.}
+
+\item \small{\textbf{Data stores, APIs \& on-chain connectivity:} PostgreSQL, DynamoDB, Redis; GraphQL; blockchain indexing, RPC, Merkle-based distribution; high-availability node fleets; Protocol Buffers.}
+
+\item \small{\textbf{Non-functional requirements:} Fault-tolerant and highly available distributed systems; observability (metrics, logging, tracing); performance optimization; capacity planning; zero-downtime migrations.}
+
+\item \small{\textbf{Domains:} DeFi, Web3, fintech, Ethereum/L2, wallets, fund custody, security, order execution and matching, exchanges, trading systems, private credit and yield.}
+
+\end{itemize}
+
+%-----------EXPERIENCE-----------
+
+\section{Experience}
+
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{KelpDAO}{Feb 2024 -- Present}
+{Staff Engineer}{}
+
+\resumeItemListStart
+
+\resumeItem{Architected and scaled backend infrastructure for KelpDAO, Kernel, and Kred, supporting \textbf{\$2B+ TVL} across \textbf{27 Layer~2 networks} and \textbf{100+ protocols} on serverless AWS (Lambda, Step Functions, API Gateway, DynamoDB).}
+
+\resumeItem{Engineered a Merkle-based off-chain reward distribution system for \textbf{400K+ users}, facilitating the secure distribution of \textbf{\$50M+} in rewards with real-time on-chain synchronization.}
+
+\resumeItem{Owned backend operations for institutional vault programs---including AgEth and HgEth (Gain and high-growth vaults)---each securing \textbf{\$100M+ in customer assets}, spanning lending, liquidity, leverage, and yield integrations.}
+
+\resumeItem{Leading product engineering for Kred, a permissionless private-credit platform for payment and trade finance (pilot), targeting an approximately \$3 trillion addressable market with transparent on-chain workflows and sustainable yield for participants.}
+
+\resumeItem{Leading cross-team backend execution: technical roadmaps, design reviews, delivery ownership, and org-level architectural decisions across Kernel, Kred, and core protocol initiatives.}
+
+\resumeItemListEnd
+
+\resumeSubheading
+{Viacom18 Media Pvt. Ltd.}{Jul 2023 -- Nov 2023}
+{Lead Engineer}{}
+
+\resumeItemListStart
+
+\resumeItem{Led zero-downtime database migration for JioHotstar (220 million+ customers) from Cassandra to ScyllaDB in a focused five-month engagement, improving throughput and tail latency on core read paths.}
+
+\resumeItem{Developed backend services for authentication, user profile management, and subscription workflows (high availability, fault-tolerant read paths).}
+
+\resumeItemListEnd
+
+\resumeSubheading
+{CoinSwitch}{Apr 2018 -- May 2023}
+{Senior Software Engineer / Founding Engineer}{Bangalore, India}
+
+\resumeItemListStart
+
+\resumeItem{Founding Engineer from the earliest stage: helped take CoinSwitch from seed to a \$1.9B unicorn, owning core production systems for the exchange, custody, blockchain platforms, and crypto exchange integrations.}
+
+\resumeItem{Architected scalable order execution on AWS ECS, ELB/autoscaling, and Step Functions for high-throughput trading and millions of customer transactions, serving \textbf{25 million+ customers}.}
+
+\resumeItem{Built and operated distributed blockchain node management for 300+ crypto assets with 99.9\% uptime.}
+
+\resumeItem{Shipped secure custodial wallet and fund custody flows: deposit detection, blockchain ingestion/indexing, and private key management for user funds with deep exchange integrations.}
+
+\resumeItem{Optimized database scalability by 42x, reducing upstream connections from 21,000 to 500 through a custom PostgreSQL proxy to support high-throughput live trading and custody.}
+
+\resumeItem{Owned end-to-end infrastructure---repositories through production AWS, deployment pipelines, databases, capacity planning, and scaling---across exchange, custody, and blockchain services for a hypergrowth consumer platform.}
+
+\resumeItemListEnd
+
+\resumeSubheading
+{MoveInSync}{Aug 2017 -- Mar 2018}
+{Software Developer}{Bangalore, India}
+
+\resumeSubheading
+{Edureka}{Feb 2017 -- Jul 2017}
+{Technical Consultant}{Bangalore, India}
+
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+
+\section{Projects}
+
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{SwarmDo -- Decentralized P2P Wallet Infrastructure}{}
+
+\resumeItemListStart
+
+\resumeItem{Built a peer-to-peer 2-of-3 multisig wallet platform using Hypercore, Hyperbee, and Hyperswarm for decentralized transaction coordination.}
+
+\resumeItem{Integrated Gnosis Safe for secure on-chain execution and multisig wallet operations.}
+
+\resumeItemListEnd
+
+\resumeProjectHeading
+{aiMindMaps}{}
+
+\resumeItemListStart
+
+\resumeItem{Built a self-hosted AI-powered platform generating mind maps, flowcharts, and sequence diagrams from free-form text and source code.}
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+
+\section{Education}
+
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Tezpur University}{2012 -- 2016}
+{Bachelor's Degree in Computer Science}{India}
+
+\resumeSubHeadingListEnd
+
+%-------------------------------------------
+
+\end{document}

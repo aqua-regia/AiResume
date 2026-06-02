@@ -1,0 +1,3 @@
+Return JSON: {"slug": "resume_snake_case"}.
+Slug max 24 chars: resume_{co}_{sr_be}_{4hex}.
+Abbreviate: senior=sr, engineer=eng, backend=be. Drop software, inc, technologies.

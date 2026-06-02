@@ -1,0 +1,73 @@
+{
+  "slug": "resume_patreon_eng_e2d5",
+  "resume_skills_add": [
+    "flask",
+    "SQLAlchemy",
+    "Celery"
+  ],
+  "skill_bridges": {
+    "fastapi": "flask",
+    "Flask": "Flask",
+    "SQLAlchemy": "SQLAlchemy",
+    "Redis": "Redis",
+    "Celery": "Celery"
+  },
+  "extra_bullets": {
+    "CoinSwitch": [
+      "Built crypto exchange, wallet, and custody backends in \\textbf{Python} (production-scale web services; Flask-style APIs at unicorn scale).",
+      "Built web services for CoinSwitch Kuber exchange using Flask and SQLAlchemy, supporting high-throughput trading and customer-facing features.",
+      "Scaled Celery workers by executing tasks as coroutines, improving throughput and reducing latency under load.",
+      "Deployed a Firebase backend data store for the CoinSwitch Kuber webapp, reducing average page load time from 3 seconds to 300ms.",
+      "Built web services for CoinSwitch Kuber exchange using Flask and SQLAlchemy, supporting high-throughput trading and customer-facing features for 25 million+ customers."
+    ]
+  },
+  "skills_line_add": [],
+  "summary_extra": "",
+  "feedback_log": [
+    "Add Flask, SQLAlchemy, Celery to skills section\nMention authentication/authorization flows in experience\nHighlight identity data modeling in past roles\n\nin coinswitch most of the web services were built in python along with coinswitch kuber exchange they used flask and sql alchemy\nin coinswitch exchange i scaled celery workers to handle load by executing them as coroutines\ndeplouyed a backend data store to firebase used by the coinswitch kuber webapp to render the app improving average page load time from 3 seconds to 300ms",
+    "keep the original summary\n\nremove this from viacom\n- Built testing environments and automated infrastructure workflows to improve QA and development velocity.\n\nDeveloped backend services in Go for authentication, instead of golang use go\n\nfor this\nScaled Celery workers by executing tasks as coroutines, improving throughput and reducing latency under load.\n\nremove this point\n\n Built web services for CoinSwitch Kuber exchange using Flask and SQLAlchemy, supporting high-throughput trading and\ncustomer-facing features.\n- Built crypto exchange, wallet, and custody backends in Python (production-scale web services; Flask-style APIs at unicorn\nscale).\n- Built and scaled the crypto exchange backend in Python, serving 25 million+ customers with order execution, custody\nintegrations, and production operations.\n\n\nin coinswitch also mention older points which you removed\n\nmerge these points in one, mention flask sqlalchmey redis flask and mention and serving 25million cusomters"
+  ],
+  "resume_edit_notes": [
+    "Add Flask, SQLAlchemy, Celery to skills section",
+    "Mention authentication/authorization flows in experience",
+    "Highlight identity data modeling in past roles",
+    "in coinswitch most of the web services were built in python along with coinswitch kuber exchange they used flask and sql alchemy",
+    "in coinswitch exchange i scaled celery workers to handle load by executing them as coroutines",
+    "deplouyed a backend data store to firebase used by the coinswitch kuber webapp to render the app improving average page load time from 3 seconds to 300ms",
+    "keep the original summary",
+    "remove this from viacom",
+    "Built testing environments and automated infrastructure workflows to improve QA and development velocity.",
+    "Developed backend services in Go for authentication, instead of golang use go",
+    "for this",
+    "Scaled Celery workers by executing tasks as coroutines, improving throughput and reducing latency under load.",
+    "remove this point",
+    "Built web services for CoinSwitch Kuber exchange using Flask and SQLAlchemy, supporting high-throughput trading and",
+    "customer-facing features.",
+    "Built crypto exchange, wallet, and custody backends in Python (production-scale web services; Flask-style APIs at unicorn",
+    "scale).",
+    "Built and scaled the crypto exchange backend in Python, serving 25 million+ customers with order execution, custody",
+    "integrations, and production operations.",
+    "in coinswitch also mention older points which you removed",
+    "merge these points in one, mention flask sqlalchmey redis flask and mention and serving 25million cusomters"
+  ],
+  "last_parsed_feedback": {
+    "resume_skills_add": [
+      "flask"
+    ],
+    "skill_bridges": {
+      "fastapi": "flask",
+      "Flask": "Flask",
+      "SQLAlchemy": "SQLAlchemy",
+      "Redis": "Redis",
+      "Celery": "Celery"
+    },
+    "extra_bullets": {
+      "CoinSwitch": [
+        "Built crypto exchange, wallet, and custody backends in \\textbf{Python} (production-scale web services; Flask-style APIs at unicorn scale).",
+        "Built web services for CoinSwitch Kuber exchange using Flask and SQLAlchemy, supporting high-throughput trading and customer-facing features for 25 million+ customers."
+      ]
+    },
+    "skills_line_add": [],
+    "summary_extra": ""
+  }
+}

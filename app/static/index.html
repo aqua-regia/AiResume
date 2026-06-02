@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AiResume</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/static/style.css?v=21" />
+  <link rel="stylesheet" href="/static/themes-layout.css?v=2" />
+  <link rel="stylesheet" href="/static/workspace-theme.css?v=4" />
+</head>
+<body class="theme-workspace">
+  <div id="globalLoader" class="loader-overlay hidden" aria-live="polite" aria-busy="true">
+    <div class="loader-workspace" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="site-header-brand-row">
+        <a class="site-brand" href="/" aria-label="AiResume home">
+          <span class="site-brand-mark" aria-hidden="true"></span>
+          <span class="site-brand-name">AiResume</span>
+        </a>
+        <div class="site-header-end">
+          <span class="site-pro-badge">Pro</span>
+          <span class="site-avatar" title="You" aria-hidden="true">H</span>
+        </div>
+      </div>
+      <nav class="site-nav tabs" aria-label="Main sections">
+          <button type="button" class="tab active" data-tab="discover">Jobs</button>
+          <button type="button" class="tab" data-tab="job">Apply</button>
+          <button type="button" class="tab" data-tab="base">Resume</button>
+          <button type="button" class="tab" data-tab="applications">Applications</button>
+          <button type="button" class="tab" data-tab="context">Context</button>
+          <button type="button" class="tab" data-tab="prompts">Prompts</button>
+          <button type="button" class="tab" data-tab="metrics">Metrics</button>
+      </nav>
+    </header>
+    <div class="main-column">
+      <main>
+        <section id="panel-discover" class="panel active">
+          <div id="jobsSplitView" class="jobs-split">
+            <aside class="jobs-pane jobs-pane-boards" aria-label="Job boards">
+              <div class="jobs-pane-scroll card board-sources-card">
+                <div class="board-sources-header">
+                  <div>
+                    <h2 class="page-heading">Crawl boards</h2>
+                    <p class="hint">Sources that feed your job feed.</p>
+                  </div>
+                  <div class="board-sources-stats" id="boardSourcesStats"></div>
+                </div>
+                <div id="boardSourcesGrid" class="board-sources-grid board-sources-grid-pane"></div>
+                <form id="quickBoardUrlForm" class="quick-board-url-form">
+                  <input name="url" type="url" required placeholder="Paste board URL…" />
+                  <button type="submit" class="btn primary">Add URL</button>
+                  <span id="quickBoardUrlStatus" class="save-status"></span>
+                </form>
+                <details id="addBoardForm" class="add-board-form">
+                  <summary class="add-board-summary">+ Add job board</summary>
+                  <form id="boardSourceForm" class="board-source-form">
+                    <label>Company / label
+                      <input name="company" type="text" required placeholder="e.g. Aave" />
+                    </label>
+                    <label>Board type
+                      <select name="type" id="boardTypeSelect" required></select>
+                    </label>
+                    <label id="boardFieldLabel">Board slug
+                      <input name="board" type="text" required placeholder="e.g. stripe" />
+                    </label>
+                    <label class="board-enable-row">
+                      <input name="enabled" type="checkbox" checked /> Enable for crawl
+                    </label>
+                    <p id="boardTypeHint" class="hint"></p>
+                    <button type="submit" class="btn primary">Add board</button>
+                    <span id="boardFormStatus" class="save-status"></span>
+                  </form>
+                </details>
+              </div>
+            </aside>
+            <div class="jobs-pane jobs-pane-list" aria-label="Job listings">
+              <div class="jobs-pane-scroll card jobs-list-card">
+                <div class="jobs-list-header">
+                  <h2 class="page-heading">Job feed</h2>
+                  <p class="hint">Rules + DeepSeek scoring · <code>candidate_profile.md</code></p>
+                </div>
+                <div class="discover-buckets" role="tablist" aria-label="Job list views">
+                  <button type="button" class="discover-bucket active" data-bucket="new" data-label="New" role="tab" aria-selected="true">New</button>
+                  <button type="button" class="discover-bucket" data-bucket="liked" data-label="To apply" role="tab" aria-selected="false">To apply</button>
+                  <button type="button" class="discover-bucket" data-bucket="applied" data-label="Applied" role="tab" aria-selected="false">Applied</button>
+                  <button type="button" class="discover-bucket" data-bucket="disliked" data-label="Skipped" role="tab" aria-selected="false">Skipped</button>
+                  <button type="button" class="discover-bucket" data-bucket="gate_skipped" data-label="Not analyzed" role="tab" aria-selected="false">Not analyzed</button>
+                </div>
+                <div class="discover-toolbar">
+                  <button type="button" id="btnCrawl" class="btn primary">Run crawl</button>
+                  <button type="button" id="btnCrawlPause" class="btn hidden">Pause</button>
+                  <button type="button" id="btnCrawlResume" class="btn primary hidden">Resume</button>
+                  <button type="button" id="btnClearDb" class="btn danger">Clear all</button>
+                  <label class="discover-filter">Min score <input type="number" id="filterMinScore" min="0" max="100" placeholder="0" /></label>
+                </div>
+                <p id="crawlStatus" class="hint crawl-status"></p>
+                <div id="discoverList" class="discover-list"></div>
+              </div>
+            </div>
+          </div>
+          <div id="discoverDetail" class="card hidden jobs-detail-panel">
+            <div class="discover-detail-header">
+              <button type="button" id="btnDiscoverBack" class="btn small">← Back</button>
+              <a id="discoverJobLink" class="btn secondary hidden" href="#" target="_blank" rel="noopener noreferrer">Open job ↗</a>
+              <div id="discoverDetailReactions" class="discover-detail-reactions"></div>
+              <button type="button" id="btnDiscoverFetch" class="btn">Fetch details</button>
+              <button type="button" id="btnDiscoverAnalyze" class="btn">Analyze JD</button>
+              <button type="button" id="btnDiscoverApply" class="btn secondary">Tailor resume (New job tab)</button>
+              <button type="button" id="btnDiscoverGenerate" class="btn">Generate tailored PDF</button>
+            </div>
+            <p id="discoverDetailStatus" class="hint"></p>
+            <div id="discoverDetailContent"></div>
+          </div>
+        </section>
+
+        <section id="panel-job" class="panel">
+          <div id="applyEntry" class="apply-entry">
+            <div class="apply-entry-card">
+              <div class="apply-entry-icon" aria-hidden="true">↗</div>
+              <h2 class="apply-entry-title">New application</h2>
+              <p class="apply-entry-lead">Paste a job posting URL to fetch the JD, analyze fit, and generate a tailored resume.</p>
+              <form id="applyUrlForm" class="apply-url-form" autocomplete="off">
+                <label class="apply-url-label" for="applyUrlInput">Job posting URL</label>
+                <div class="apply-url-field">
+                  <input
+                    id="applyUrlInput"
+                    name="url"
+                    type="url"
+                    inputmode="url"
+                    spellcheck="false"
+                    placeholder="https://boards.greenhouse.io/company/jobs/12345"
+                    aria-label="Job posting URL"
+                  />
+                </div>
+              </form>
+              <p id="applyEntryError" class="apply-entry-error hidden" role="alert"></p>
+            </div>
+          </div>
+
+          <div id="applyLoader" class="apply-loader hidden" aria-live="polite" aria-busy="true">
+            <div class="solar-system solar-system-hero" aria-hidden="true">
+              <div class="solar-sun"></div>
+              <div class="solar-orbit solar-orbit-1"><span class="solar-planet solar-planet-sm"></span></div>
+              <div class="solar-orbit solar-orbit-2"><span class="solar-planet solar-planet-md"></span></div>
+              <div class="solar-orbit solar-orbit-3"><span class="solar-planet solar-planet-earth"></span></div>
+              <div class="solar-orbit solar-orbit-4"><span class="solar-planet solar-planet-sm"></span></div>
+              <div class="solar-orbit solar-orbit-5"><span class="solar-planet solar-planet-xs"></span></div>
+            </div>
+          </div>
+
+          <div id="applyWorkspace" class="apply-workspace hidden">
+          <form id="jobForm" class="card apply-form-studio">
+            <div class="apply-workspace-head">
+              <p class="apply-workspace-url hint" id="applyWorkspaceUrl"></p>
+              <button type="button" id="btnApplyChangeUrl" class="btn small secondary">Change URL</button>
+            </div>
+            <input name="job_link" type="hidden" />
+            <p id="fetchStatus" class="hint"></p>
+            <details id="fetchPromptDetails" class="prompt-details hidden">
+              <summary>LLM prompt used (last fetch)</summary>
+              <p id="fetchHtmlStats" class="hint"></p>
+              <label class="prompt-label">System
+                <pre id="fetchPromptSystem" class="log prompt-log"></pre>
+              </label>
+              <label class="prompt-label">User
+                <pre id="fetchPromptUser" class="log prompt-log"></pre>
+              </label>
+            </details>
+            <p id="slugDisplay" class="slug-display"></p>
+            <div class="row">
+              <label>Company <input name="company" placeholder="Auto-filled" /></label>
+              <label>Role <input name="role_title" placeholder="Auto-filled" /></label>
+            </div>
+
+            <div id="jobProfileView" class="job-profile hidden"></div>
+            <details class="jd-raw-details">
+              <summary>Edit raw JD / JSON</summary>
+              <textarea name="jd_text" rows="6" class="jd-raw-text" placeholder="Auto-filled from structured extract…"></textarea>
+              <pre id="jobProfileJson" class="log job-json hidden"></pre>
+            </details>
+
+            <label>Feedback <span class="hint">(saved to context for this job link)</span>
+              <textarea name="feedback" rows="4" placeholder="e.g. Used Flask at CoinSwitch; ECS not Kubernetes"></textarea>
+            </label>
+            <div class="actions">
+              <button type="button" id="btnAnalyze" class="btn">Analyze JD</button>
+              <button type="button" id="btnGenerate" class="btn primary">Generate resume + PDF</button>
+              <button type="button" id="btnApplyFeedback" class="btn">Apply feedback &amp; regenerate</button>
+              <button type="button" id="btnViewResume" class="btn secondary">View resume for this JD</button>
+            </div>
+          </form>
+
+          <div id="analysisBox" class="card hidden analysis-panel">
+            <h2 class="page-heading">How you match</h2>
+            <div id="analysisContent" class="analysis-content"></div>
+          </div>
+
+          <div id="resultBox" class="card hidden">
+            <h2 class="page-heading">Build output</h2>
+            <p id="resultPaths"></p>
+            <pre id="compileLog" class="log"></pre>
+          </div>
+          </div>
+        </section>
+
+        <section id="panel-base" class="panel panel-base-resume">
+          <div class="base-resume-page">
+            <div class="base-resume-split-view">
+              <div class="base-split-pane base-split-controls card">
+                <header class="base-page-header">
+                  <h2 class="page-heading">Master resume</h2>
+                  <p class="hint base-page-hint">Describe edits here — DeepSeek updates LaTeX, compiles, and refreshes the PDF on the right.</p>
+                </header>
+                <div class="base-split-pane-body">
+                  <label class="studio-field">
+                    <span class="studio-field-label">What should change?</span>
+                    <textarea id="baseResumeInstructions" class="studio-textarea" rows="10" placeholder="e.g. Add Terraform to skills. Strengthen the CoinSwitch database scaling bullet with PgBouncer, Prometheus, Docker containers, and ECS. Keep it ATS friendly."></textarea>
+                  </label>
+                  <div class="studio-actions">
+                    <button type="button" id="btnBaseRewrite" class="btn primary studio-btn-main">Apply with DeepSeek</button>
+                    <button type="button" id="btnBaseLoad" class="btn">Reload PDF</button>
+                    <button type="button" id="btnBaseViewPdf" class="btn secondary">Open full screen</button>
+                  </div>
+                  <p id="baseResumeStatus" class="studio-status hint"></p>
+                  <pre id="baseCompileLog" class="log studio-log hidden"></pre>
+                </div>
+              </div>
+              <div class="base-split-pane base-split-preview card">
+                <div class="preview-chrome">
+                  <span class="preview-chrome-title">PDF preview</span>
+                  <span class="preview-chrome-hint">base/resume.pdf</span>
+                </div>
+                <div class="preview-frame-wrap">
+                  <iframe id="baseResumeFrame" title="Base resume PDF"></iframe>
+                </div>
+                <textarea id="baseResumeEditor" class="hidden" spellcheck="false"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-applications" class="panel">
+          <div class="card">
+            <h2 class="page-heading">Applications</h2>
+            <p class="hint">Keyed by job link — regenerate overwrites the same PDF.</p>
+            <div id="applicationsList"></div>
+          </div>
+          <div id="appDetail" class="card hidden">
+            <h2 class="page-heading">Application</h2>
+            <form id="appDetailForm">
+              <input type="hidden" name="slug" />
+              <label>Company email <input name="company_email" type="email" /></label>
+              <label>Applied date <input name="applied_date" type="date" /></label>
+              <label>Status
+                <select name="status">
+                  <option value="draft">draft</option>
+                  <option value="analyzed">analyzed</option>
+                  <option value="generated">generated</option>
+                  <option value="applied">applied</option>
+                  <option value="interview">interview</option>
+                  <option value="rejected">rejected</option>
+                </select>
+              </label>
+              <label>Notes <textarea name="user_notes" rows="3"></textarea></label>
+              <div class="app-detail-actions">
+                <button type="submit" class="btn primary">Save</button>
+                <button type="button" id="btnAppRestoreTracker" class="btn secondary">Back to Jobs</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="panel-prompts" class="panel">
+          <div class="card editor-workspace studio-workspace">
+            <header class="workspace-header">
+              <h2 class="page-heading">Prompt library</h2>
+              <p class="hint">Edit LLM prompts — saved changes apply immediately. Job fetch uses <strong>extract_job</strong>.</p>
+            </header>
+            <div class="workspace-layout studio-layout">
+              <aside class="workspace-sidebar studio-sidebar">
+                <div class="sidebar-label">Prompt set</div>
+                <div id="promptSetList" class="nav-picker" role="tablist"></div>
+                <div class="sidebar-label">Part</div>
+                <div id="promptPartList" class="segment-picker" role="tablist">
+                  <button type="button" class="segment active" data-part="system">System</button>
+                  <button type="button" class="segment" data-part="user">User</button>
+                  <button type="button" class="segment" data-part="extra">Extra</button>
+                </div>
+              </aside>
+              <div class="workspace-main studio-main">
+                <div class="editor-meta">
+                  <div class="editor-meta-top">
+                    <div id="promptEditorPath" class="file-path-chip-wrap">prompts/</div>
+                    <div class="editor-meta-actions">
+                      <span id="promptSaveStatus" class="save-status"></span>
+                      <button type="button" id="btnResetPrompt" class="btn" title="Restore shipped default for this part">Reset</button>
+                      <button type="button" id="btnPreviewAnalyzePrompt" class="btn secondary">Preview analyze</button>
+                      <button type="button" id="btnSavePrompt" class="btn primary">Save</button>
+                    </div>
+                  </div>
+                  <p id="promptEditorDesc" class="editor-desc"></p>
+                </div>
+                <textarea id="promptEditor" class="code-editor studio-editor" rows="22" spellcheck="false"></textarea>
+                <details id="promptPreviewDetails" class="prompt-details studio-details hidden">
+                  <summary>Preview (filled variables)</summary>
+                  <pre id="promptPreviewOut" class="log prompt-log"></pre>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-metrics" class="panel">
+          <div class="metrics-dashboard card">
+            <header class="metrics-header">
+              <div>
+                <h2 class="page-heading">LLM usage</h2>
+                <p class="hint">Token counts per API call. Times are <strong>IST</strong> (Asia/Kolkata). Uses provider <code>usage</code> when available.</p>
+              </div>
+              <button type="button" id="btnRefreshMetrics" class="btn secondary small">Refresh</button>
+            </header>
+            <div id="metricsStats" class="metrics-stats-grid" aria-live="polite"></div>
+            <section class="metrics-board-section" aria-labelledby="metricsBoardHeading">
+              <h2 id="metricsBoardHeading" class="metrics-section-title">Job boards</h2>
+              <p class="hint metrics-board-hint">Discover feed jobs grouped by crawl source. <strong>Not scanned</strong> = pre-LLM gate (no extract/analyze). <strong>Pending</strong> = fetched, not analyzed yet.</p>
+              <div id="metricsBoardStats" class="metrics-stats-grid" aria-live="polite"></div>
+              <div class="metrics-chart-card metrics-chart-wide">
+                <h3 class="metrics-chart-title">Pipeline by board</h3>
+                <div class="metrics-chart-wrap metrics-chart-wrap-bar metrics-chart-wrap-board"><canvas id="chartByBoard" aria-label="Job counts by board"></canvas></div>
+              </div>
+              <div class="metrics-table-card metrics-table-wide">
+                <h3 class="metrics-chart-title">Board breakdown</h3>
+                <div id="metricsBoardTable" class="metrics-table-scroll"></div>
+              </div>
+            </section>
+            <h2 class="metrics-section-title metrics-section-llm">LLM usage detail</h2>
+            <div class="metrics-charts-row">
+              <div class="metrics-chart-card">
+                <h3 class="metrics-chart-title">By prompt type</h3>
+                <div class="metrics-chart-wrap"><canvas id="chartByPrompt" aria-label="Tokens by prompt type"></canvas></div>
+              </div>
+              <div class="metrics-chart-card">
+                <h3 class="metrics-chart-title">Last 30 days</h3>
+                <div class="metrics-chart-wrap"><canvas id="chartByDay" aria-label="Daily token usage"></canvas></div>
+              </div>
+            </div>
+            <div class="metrics-chart-card metrics-chart-wide">
+              <h3 class="metrics-chart-title">By source</h3>
+              <div class="metrics-chart-wrap metrics-chart-wrap-bar"><canvas id="chartBySource" aria-label="Tokens by call source"></canvas></div>
+            </div>
+            <div class="metrics-split-row">
+              <div class="metrics-table-card">
+                <h3 class="metrics-chart-title">Top jobs (tokens)</h3>
+                <div id="metricsTopJobs" class="metrics-table-scroll"></div>
+              </div>
+              <div class="metrics-table-card metrics-table-wide">
+                <h3 class="metrics-chart-title">Recent calls</h3>
+                <div id="metricsRecentTable" class="metrics-table-scroll"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-context" class="panel">
+          <div class="card editor-workspace studio-workspace">
+            <header class="workspace-header">
+              <h2 class="page-heading">Saved context</h2>
+              <p class="hint">Profile, experience, and notes used across fetch, analyze, and resume generation.</p>
+            </header>
+            <div class="workspace-layout studio-layout">
+              <aside class="workspace-sidebar studio-sidebar">
+                <div class="sidebar-label">Files</div>
+                <div id="contextFileList" class="nav-picker nav-picker-files" role="tablist"></div>
+              </aside>
+              <div class="workspace-main studio-main">
+                <div class="editor-meta">
+                  <div class="editor-meta-top">
+                    <div id="contextEditorPath" class="file-path-chip-wrap">config/</div>
+                    <div class="editor-meta-actions">
+                      <span id="contextSaveStatus" class="save-status"></span>
+                      <button type="button" id="btnResetContext" class="btn" title="Restore shipped default for this file">Reset</button>
+                      <button type="button" id="btnSaveContext" class="btn primary">Save</button>
+                    </div>
+                  </div>
+                  <p id="contextEditorDesc" class="editor-desc"></p>
+                </div>
+                <textarea id="contextEditor" class="code-editor studio-editor" rows="22" spellcheck="false"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <aside id="tokenBurnFloater" class="token-burn-floater" aria-live="polite" aria-label="LLM token usage">
+    <button type="button" class="token-burn-floater-btn" id="btnTokenBurnMetrics" title="Open Metrics dashboard">
+      <span class="token-burn-floater-glow" aria-hidden="true"></span>
+      <span class="token-burn-floater-inner">
+        <span class="token-burn-eyebrow">
+          <span class="token-burn-pulse" aria-hidden="true"></span>
+          LLM usage
+        </span>
+        <span class="token-burn-hero">
+          <span class="token-burn-hero-value" id="tokenBurnTodayTokens">—</span>
+          <span class="token-burn-hero-unit">tokens today (IST)</span>
+        </span>
+        <span class="token-burn-cost-row">
+          <span class="token-burn-cost-value" id="tokenBurnTodayUsd">~$0.00</span>
+          <span class="token-burn-cost-label">est. spend today</span>
+        </span>
+        <span class="token-burn-footer">
+          <span id="tokenBurnAllTokens">—</span> all-time
+          <span class="token-burn-footer-sep">·</span>
+          <span id="tokenBurnAllUsd">~$0</span>
+        </span>
+      </span>
+    </button>
+  </aside>
+
+  <button type="button" id="btnGlobalViewResume" class="floating-resume-btn" aria-label="View resume">
+    <span class="floating-resume-icon">PDF</span>
+    <span>View resume</span>
+  </button>
+
+  <div id="boardUrlModal" class="modal hidden" role="dialog" aria-labelledby="boardUrlModalTitle">
+    <div class="modal-backdrop" data-close-board-url-modal></div>
+    <div class="modal-panel url-modal-panel">
+      <div class="modal-header">
+        <strong id="boardUrlModalTitle">Portal URLs</strong>
+        <button type="button" class="btn small" data-close-board-url-modal aria-label="Close">✕</button>
+      </div>
+      <div class="url-modal-body">
+        <p class="hint">Paste listing/search URLs here, one per line. Paste a backend URL and the crawler also tries blockchain, python, web3, and defi by replacing backend. If a URL has <code>page=</code> or <code>{page}</code>, it paginates; otherwise it crawls only that URL.</p>
+        <textarea id="boardUrlTextarea" class="board-url-textarea" rows="10" placeholder="https://crypto.jobs/jobs?search=backend&location=
+https://crypto.jobs/jobs?search=blockchain&location=
+https://crypto.jobs/jobs?search=web3&location="></textarea>
+        <div class="actions">
+          <button type="button" id="btnSaveBoardUrls" class="btn primary">Save portal URLs</button>
+        </div>
+        <p id="boardUrlModalStatus" class="save-status"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="resumeModal" class="modal hidden" role="dialog" aria-labelledby="resumeModalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <strong id="resumeModalTitle">Resume</strong>
+        <button type="button" class="btn small" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <iframe id="resumeModalFrame" title="Resume PDF"></iframe>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=48"></script>
+</body>
+</html>

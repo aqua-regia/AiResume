@@ -1,0 +1,197 @@
+{
+  "resume_skills": [
+    "python", "go", "javascript", "typescript", "sql", "solidity",
+    "aws", "ecs", "lambda", "step functions", "api gateway", "dynamodb",
+    "postgresql", "redis", "graphql", "grpc", "protobuf", "terraform",
+    "ci/cd", "docker", "autoscaling", "vpc", "serverless"
+  ],
+  "skills": {
+    "languages_default": "Python, JavaScript (Node.js), Go, TypeScript, SQL; Solidity; smart-contract integration.",
+    "languages_golang": "Go, Python, JavaScript, TypeScript, SQL; gRPC, Protocol Buffers.",
+    "languages_js": "JavaScript (Node.js), TypeScript, Python, Go, SQL.",
+    "cloud_default": "AWS (Lambda, ECS, ELB/autoscaling, Step Functions, API Gateway), CodePipeline, CI/CD; fault-tolerant, highly available architectures; observability.",
+    "cloud_heavy": "AWS (ECS, autoscaling, RDS/PostgreSQL, Lambda, Step Functions, VPC, security groups); connection pooling; Redis caching; zero-downtime migrations.",
+    "data_default": "PostgreSQL, DynamoDB, Redis; GraphQL; blockchain indexing, RPC, Merkle-based distribution.",
+    "domains_defi": "DeFi, Web3, Ethereum/L2, restaking, vaults, rewards, wallets, custody.",
+    "domains_fintech": "Exchanges, order execution, matching, HFT-style pipelines, custody, 25M+ consumer scale."
+  },
+  "summaries": {
+    "default": "Staff Engineer. \\textbf{Founding Engineer} at CoinSwitch: built exchange, wallets, custody, and blockchain integrations through unicorn scale (\\$1.9B valuation, 25 million+ customers). At KelpDAO, scaled the protocol past \\textbf{\\$2B+ TVL} across \\textbf{27 Layer~2 networks} and \\textbf{100+ protocols}; backend lead for rewards, vaults, and Kred. Strong in distributed systems, AWS, and technical leadership.",
+    "golang": "Staff / backend engineer with production \\textbf{Go}, \\textbf{gRPC}, and \\textbf{Protocol Buffers} experience (high-throughput exchange paths at CoinSwitch) plus Python and JavaScript at scale. Founding engineer through 25M+ users; Staff engineer on \\textbf{\\$2B+ TVL} DeFi infrastructure.",
+    "javascript": "Staff engineer with strong \\textbf{JavaScript/Node.js} in production (KelpDAO reward distribution, serverless AWS) plus Python exchange backend and Go services. Founding engineer at CoinSwitch; technical lead at KelpDAO.",
+    "aws_platform": "Staff engineer and founding engineer with end-to-end \\textbf{AWS} ownership: ECS autoscaling, PostgreSQL fan-in and connection pooling, Lambda/Step Functions, VPC/security, and zero-downtime database operations at consumer and DeFi scale.",
+    "product": "Product-minded Staff engineer: shipped from zero to 25M+ users with CEO/CTO (no PM), daily user feedback loops; now backend lead at \\textbf{\\$2B+ TVL} protocol with end-to-end delivery and mentoring."
+  },
+  "bullets": [
+    {
+      "id": "kelp_infra_aws",
+      "company": "KelpDAO",
+      "role": "Staff Engineer",
+      "dates": "Feb 2024 -- Present",
+      "tags": ["aws", "lambda", "serverless", "dynamodb", "step functions", "api gateway", "defi", "web3", "tvL", "scaling"],
+      "priority": 10,
+      "text": "Architected and scaled backend infrastructure for KelpDAO, Kernel, and Kred, supporting \\textbf{\\$2B+ TVL} across \\textbf{27 Layer~2 networks} and \\textbf{100+ protocols} on serverless AWS (Lambda, Step Functions, API Gateway, DynamoDB)."
+    },
+    {
+      "id": "kelp_rewards_js",
+      "company": "KelpDAO",
+      "role": "Staff Engineer",
+      "dates": "Feb 2024 -- Present",
+      "tags": ["javascript", "node", "node.js", "typescript", "merkle", "rewards", "defi", "web3", "ethereum", "backend"],
+      "priority": 10,
+      "text": "Engineered a Merkle-based off-chain reward distribution system in \\textbf{JavaScript/Node.js} for \\textbf{400K+ users}, facilitating secure distribution of \\textbf{\\$50M+} in rewards with real-time on-chain synchronization."
+    },
+    {
+      "id": "kelp_vaults_cursor",
+      "company": "KelpDAO",
+      "role": "Staff Engineer",
+      "dates": "Feb 2024 -- Present",
+      "tags": ["ai", "cursor", "vault", "defi", "yield", "backend", "leadership"],
+      "priority": 8,
+      "text": "Owned institutional vault programs (AgEth, HgEth, \\textbf{\\$100M+} each); accelerated vault solution design and implementation using \\textbf{Cursor} and AI-assisted development for faster iteration and code review."
+    },
+    {
+      "id": "kelp_kred",
+      "company": "KelpDAO",
+      "role": "Staff Engineer",
+      "dates": "Feb 2024 -- Present",
+      "tags": ["product", "lead", "backend", "defi", "fintech"],
+      "priority": 6,
+      "text": "Leading product engineering for Kred, a permissionless private-credit platform (pilot) with transparent on-chain workflows."
+    },
+    {
+      "id": "kelp_lead",
+      "company": "KelpDAO",
+      "role": "Staff Engineer / Backend lead",
+      "dates": "Feb 2024 -- Present",
+      "tags": ["lead", "staff", "mentor", "design review", "roadmap"],
+      "priority": 7,
+      "text": "Backend team lead: technical roadmaps, design reviews, delivery ownership, mentoring engineers across Kernel, Kred, and core protocol initiatives."
+    },
+    {
+      "id": "viacom_migration",
+      "company": "Viacom18 Media Pvt. Ltd.",
+      "role": "Lead Engineer",
+      "dates": "Jul 2023 -- Nov 2023",
+      "tags": ["golang", "go", "database", "cassandra", "scylladb", "migration", "scale", "streaming"],
+      "priority": 8,
+      "text": "Led zero-downtime database migration for JioHotstar (220 million+ customers) from Cassandra to ScyllaDB, improving throughput and tail latency on core read paths."
+    },
+    {
+      "id": "viacom_services_go",
+      "company": "Viacom18 Media Pvt. Ltd.",
+      "role": "Lead Engineer",
+      "dates": "Jul 2023 -- Nov 2023",
+      "tags": ["golang", "go", "backend", "api", "auth", "microservices"],
+      "priority": 7,
+      "text": "Developed backend services in \\textbf{Go} for authentication, user profiles, and subscription workflows (high availability, fault-tolerant read paths)."
+    },
+    {
+      "id": "viacom_infra",
+      "company": "Viacom18 Media Pvt. Ltd.",
+      "role": "Lead Engineer",
+      "dates": "Jul 2023 -- Nov 2023",
+      "tags": ["ci/cd", "infra", "testing", "platform"],
+      "priority": 5,
+      "text": "Built testing environments and automated infrastructure workflows to improve QA and development velocity."
+    },
+    {
+      "id": "cs_founding",
+      "company": "CoinSwitch",
+      "role": "Senior Software Engineer / Founding Engineer",
+      "dates": "Apr 2018 -- May 2023",
+      "location": "Bangalore, India",
+      "tags": ["founding", "startup", "scale", "fintech", "crypto", "web3", "exchange"],
+      "priority": 9,
+      "text": "Founding Engineer from the earliest stage: helped take CoinSwitch from seed to a \\$1.9B unicorn, owning core production systems for the exchange, custody, blockchain platforms, and integrations."
+    },
+    {
+      "id": "cs_exchange_python",
+      "company": "CoinSwitch",
+      "role": "Founding Engineer",
+      "dates": "Apr 2018 -- May 2023",
+      "location": "Bangalore, India",
+      "tags": ["python", "exchange", "trading", "backend", "fintech"],
+      "priority": 10,
+      "text": "Built and scaled the crypto \\textbf{exchange backend in Python}, serving \\textbf{25 million+ customers} with order execution, custody integrations, and production operations."
+    },
+    {
+      "id": "cs_hft_golang",
+      "company": "CoinSwitch",
+      "role": "Founding Engineer",
+      "dates": "Apr 2018 -- May 2023",
+      "location": "Bangalore, India",
+      "tags": ["golang", "go", "protobuf", "proto", "grpc", "rpc", "hft", "high frequency", "matching", "exchange", "trading"],
+      "priority": 10,
+      "text": "Developed high-throughput exchange components in \\textbf{Go} using \\textbf{Protocol Buffers} and \\textbf{gRPC}, including \\textbf{matching-engine} integration and low-latency RPC paths for live trading."
+    },
+    {
+      "id": "cs_ecs_aws",
+      "company": "CoinSwitch",
+      "role": "Founding Engineer",
+      "dates": "Apr 2018 -- May 2023",
+      "location": "Bangalore, India",
+      "tags": ["aws", "ecs", "autoscaling", "elb", "step functions", "scaling", "infra", "cloud"],
+      "priority": 10,
+      "text": "Architected scalable order execution on \\textbf{AWS ECS}, \\textbf{ELB/autoscaling}, and Step Functions for high-throughput trading and millions of customer transactions."
+    },
+    {
+      "id": "cs_db_proxy",
+      "company": "CoinSwitch",
+      "role": "Founding Engineer",
+      "dates": "Apr 2018 -- May 2023",
+      "location": "Bangalore, India",
+      "tags": ["postgresql", "database", "connection pooling", "proxy", "scaling", "aws", "performance"],
+      "priority": 9,
+      "text": "Optimized database scalability by 42x, reducing upstream PostgreSQL connections from 21,000 to 500 via a custom proxy and connection pooling—unblocking ECS fleet scale-out."
+    },
+    {
+      "id": "cs_custody",
+      "company": "CoinSwitch",
+      "role": "Founding Engineer",
+      "dates": "Apr 2018 -- May 2023",
+      "location": "Bangalore, India",
+      "tags": ["custody", "wallet", "blockchain", "security", "web3"],
+      "priority": 7,
+      "text": "Shipped custodial wallet and fund custody flows: deposit detection, blockchain indexing, and private key management with deep exchange integrations."
+    },
+    {
+      "id": "cs_nodes",
+      "company": "CoinSwitch",
+      "role": "Founding Engineer",
+      "dates": "Apr 2018 -- May 2023",
+      "location": "Bangalore, India",
+      "tags": ["blockchain", "nodes", "rpc", "infra", "uptime"],
+      "priority": 6,
+      "text": "Built distributed blockchain node management for 300+ crypto assets with 99.9\\% uptime."
+    },
+    {
+      "id": "cs_infra_e2e",
+      "company": "CoinSwitch",
+      "role": "Founding Engineer",
+      "dates": "Apr 2018 -- May 2023",
+      "location": "Bangalore, India",
+      "tags": ["aws", "infra", "platform", "vpc", "security", "ci/cd", "founding"],
+      "priority": 8,
+      "text": "Owned end-to-end infrastructure—production AWS account, deploy pipelines, databases, VPC/security groups, capacity planning, and scaling across exchange and custody."
+    },
+    {
+      "id": "project_swarmdo",
+      "company": "Project",
+      "role": "SwarmDo",
+      "dates": "",
+      "tags": ["web3", "wallet", "multisig", "defi"],
+      "priority": 4,
+      "text": "Built decentralized 2-of-3 multisig wallet infrastructure (Hyperswarm, Gnosis Safe)."
+    },
+    {
+      "id": "project_aimindmaps",
+      "company": "Project",
+      "role": "aiMindMaps",
+      "dates": "",
+      "tags": ["ai", "llm", "product"],
+      "priority": 5,
+      "text": "Built self-hosted AI platform generating mind maps and diagrams from text and source code."
+    }
+  ]
+}

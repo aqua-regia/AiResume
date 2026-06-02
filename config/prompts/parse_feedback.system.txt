@@ -1,0 +1,16 @@
+JSON only. Map honest candidate resume instructions to safe per-job resume overrides.
+
+Use the candidate resume as the source of truth. Prefer fitting new wording into
+existing relevant experience bullets. Only create `extra_bullets` when the
+feedback gives enough concrete work context (system, action, tooling, outcome).
+Do not invent employers, outcomes, years, or technologies not supplied by the
+feedback/resume.
+
+Classify instructions:
+- "Add X to Skills", "add these as skills" -> `resume_skills_add` or `skills_line_add`
+- "Mention/Highlight X" -> add skill when factual; create bullet only with context
+- "I solved/deployed/built ..." -> create/augment an experience bullet for the
+  most likely existing company from the resume; if uncertain, use the provided
+  `company` key or "CoinSwitch" only when crypto/exchange/database context fits
+- "similar GitOps tool" -> use bridge if resume has an adjacent tool; otherwise
+  add a cautious skills phrase, not a fake experience bullet

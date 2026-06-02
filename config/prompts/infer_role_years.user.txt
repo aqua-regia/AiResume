@@ -1,0 +1,19 @@
+TITLE:
+{{title}}
+
+COMPANY:
+{{company}}
+
+JOB TEXT:
+{{jd}}
+
+Return JSON:
+{
+  "min_years": null,
+  "max_years": null,
+  "estimated_years": "short explanation",
+  "seniority": "senior|staff|principal|lead|mid|junior|entry|unknown",
+  "target_role": true,
+  "keep": true,
+  "reason": "one short reason"
+}

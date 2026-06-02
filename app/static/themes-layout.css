@@ -1,0 +1,75 @@
+/**
+ * Full-bleed layout for Workspace UI
+ */
+
+body.theme-workspace .app-shell,
+body.theme-workspace .main-column {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body.theme-workspace main {
+  max-width: none;
+  width: 100%;
+  padding: 0.5rem 0.65rem 0.85rem;
+  box-sizing: border-box;
+}
+
+body.theme-workspace .site-header-brand-row,
+body.theme-workspace .site-nav.tabs {
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+body.theme-workspace .panel.active {
+  width: 100%;
+}
+
+body.theme-workspace .jobs-split {
+  width: 100%;
+  height: calc(100vh - var(--site-header-h, 7.1rem));
+  min-height: 420px;
+  gap: 0.5rem;
+  grid-template-columns: minmax(240px, 32%) minmax(0, 1fr);
+}
+
+body.theme-workspace .jobs-detail-panel {
+  height: calc(100vh - var(--site-header-h, 7.1rem));
+}
+
+body.theme-workspace .panel-base-resume.active,
+body.theme-workspace .base-resume-page {
+  min-height: calc(100vh - var(--site-header-h, 7.1rem));
+  height: calc(100vh - var(--site-header-h, 7.1rem));
+}
+
+body.theme-workspace .jobs-pane-scroll.card {
+  padding: 0.85rem 0.9rem 1.25rem;
+}
+
+body.theme-workspace .apply-entry-card {
+  max-width: min(52rem, 96vw);
+}
+
+body.theme-workspace .metrics-dashboard.card,
+body.theme-workspace .editor-workspace,
+body.theme-workspace .studio-workspace {
+  width: 100%;
+}
+
+body.theme-workspace {
+  --site-header-h: 7.1rem;
+}
+
+body.theme-workspace .loader-card-solar {
+  display: none;
+}
+
+@keyframes workspace-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
