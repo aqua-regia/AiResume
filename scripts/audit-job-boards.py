@@ -241,6 +241,8 @@ def looks_like_list_url(url: str) -> bool:
     if "findweb3.com" in host:
         return bool(re.search(r"^/jobs/(engineering|nft|dao|metaverse|crypto|gaming|blockchain)$", path))
     if "sailonchain.com" in host:
+        if parsed.query and ("q=" in parsed.query or "location=" in parsed.query):
+            return True
         return bool(re.search(r"^/jobs/(category/engineering|skill/(solidity|rust|defi))$", path))
     if "laborx.com" in host:
         return bool(re.search(r"^/vacancies/(blockchain-and-crypto|development|nft|engineering-and-architecture|mobile-apps|back-end|python|rust|golang|distributed-systems)", path))

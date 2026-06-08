@@ -725,7 +725,6 @@ async function fetchJobFromUrl(link) {
       setSlugDisplay(res.slug, res.job_link_key);
     }
     if (res.saved_to_to_apply) {
-      discoverBucket = "liked";
       loadDiscoverJobs();
     }
     const parts = [];
@@ -807,7 +806,6 @@ $("#btnAnalyze").addEventListener("click", async () => {
     $("#analysisBox").classList.remove("hidden");
     $("#analysisContent").innerHTML = renderAnalysis(res.analysis);
     if (res.saved_to_to_apply) {
-      discoverBucket = "liked";
       loadDiscoverJobs();
     }
   } catch (e) {
@@ -1352,7 +1350,10 @@ function metricsSourceLabel(name) {
 
 function metricsBoardLabel(name) {
   const n = (name || "").trim();
-  return n || "(unknown)";
+  if (!n) return "(unknown)";
+  const sep = " · ";
+  const i = n.indexOf(sep);
+  return i > 0 ? n.slice(0, i).trim() : n;
 }
 
 function chartTheme() {
@@ -2290,14 +2291,19 @@ function inferIncludePath(url) {
 
 function inferUseBrowser(url) {
   try {
-    return new URL(url).hostname.includes("laborx.com");
+    const host = new URL(url).hostname;
+    return (
+      host.includes("laborx.com") ||
+      host.includes("sailonchain.com") ||
+      host.includes("findweb3.com")
+    );
   } catch (_) {
     return false;
   }
 }
 
 function inferScrollSteps(url) {
-  return inferUseBrowser(url) ? 4 : 0;
+  return inferUseBrowser(url) ? 12 : 0;
 }
 
 function populateBoardTypeSelect() {
@@ -2561,13 +2567,6 @@ function renderReactionButtons(reaction = "", scope = "tile") {
   return parts.join("");
 }
 
-function discoverBucketForReaction(reaction) {
-  if (reaction === "liked") return "liked";
-  if (reaction === "applied") return "applied";
-  if (reaction === "disliked") return "disliked";
-  return discoverBucket;
-}
-
 async function setDiscoverReaction(key, reaction, cardEl) {
   const root = cardEl || document;
   const buttons = root.querySelectorAll?.(".reaction-btn") || [];
@@ -2578,7 +2577,6 @@ async function setDiscoverReaction(key, reaction, cardEl) {
       body: JSON.stringify({ reaction }),
     });
     if (reaction === "liked" || reaction === "applied") {
-      discoverBucket = discoverBucketForReaction(reaction);
       if (selectedDiscoverJob?.job_link_key === key) {
         selectedDiscoverJob = null;
         showJobsSplit();

@@ -3,7 +3,7 @@
     "id": "relocate-me",
     "company": "relocate.me",
     "type": "generic_html",
-    "board": "https://relocate.me/international-jobs?page=2",
+    "board": "https://relocate.me/international-jobs?page=1",
     "category": "job_board",
     "enabled": true,
     "note": "International tech jobs with relocation \u2014 /international-jobs",
@@ -13,12 +13,12 @@
     "id": "web3-career",
     "company": "web3.career",
     "type": "web3_career",
-    "board": "https://web3.career/backend-jobs?page=2",
+    "board": "https://web3.career/backend-jobs",
     "category": "job_board",
     "enabled": true,
-    "note": "Backend/Web3 software categories \u2014 paginates through listing pages",
+    "note": "backend-jobs, blockchain-jobs, defi-jobs \u2014 table listings with pagination",
     "max_pages": 50,
-    "categories": "backend-jobs,blockchain-jobs,web3-jobs,defi-jobs"
+    "categories": "backend-jobs,blockchain-jobs,defi-jobs"
   },
   {
     "id": "web3vacancy",
@@ -38,9 +38,10 @@
     "board": "https://findweb3.com/jobs/engineering",
     "category": "job_board",
     "enabled": true,
-    "note": "Selected FindWeb3 categories: engineering, nft, dao, metaverse, crypto, gaming, blockchain",
-    "max_pages": 10,
-    "link_include": "/job/"
+    "note": "FindWeb3 category grids (/job/rec links); browser scroll + pagination",
+    "max_pages": 5,
+    "link_include": "/job/",
+    "link_exclude": "/jobs/"
   },
   {
     "id": "crypto-jobs-rss",
@@ -68,13 +69,13 @@
     "id": "sailonchain",
     "company": "SailOnchain",
     "type": "generic_html",
-    "board": "https://sailonchain.com/jobs/category/engineering",
+    "board": "https://sailonchain.com/?q=backend&location=india",
     "category": "job_board",
     "enabled": true,
-    "note": "Engineering and technical skill pages only; non-engineering categories ignored",
-    "max_pages": 10,
+    "note": "Search q=Python|backend|defi+engineer with location=india and location=remote; browser scroll for infinite load",
+    "max_pages": 1,
     "link_include": "/jobs/",
-    "link_exclude": "/jobs/category/marketing,/jobs/category/product-management,/jobs/category/business-development,/jobs/location/,/jobs/level/,/jobs/skill/"
+    "link_exclude": "/jobs/category/,/jobs/location/,/jobs/level/,/jobs/skill/"
   },
   {
     "id": "remoteok",
@@ -102,7 +103,7 @@
     "id": "himalayas",
     "company": "Himalayas",
     "type": "generic_html",
-    "board": "https://himalayas.app/jobs/python?page=2",
+    "board": "https://himalayas.app/jobs/worldwide?type=full-time&experience=mid-level%2Csenior&salary=80000%2C200000&sort=recent&markets=software-development%2Cblockchain%2Cblockchain-technology%2Cblockchain-development%2Cdefi%2Cdefi-decentralized-finance-%2Cdecentralized-finance-defi-%2Cweb3%2Cbackend-development&page=2",
     "category": "job_board",
     "enabled": true,
     "note": "Optional broad remote platform",

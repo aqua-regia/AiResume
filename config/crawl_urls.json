@@ -27,8 +27,33 @@
     {
       "id": "web3-career",
       "company": "web3.career",
-      "url": "https://web3.career/backend-jobs?page=2",
-      "enabled": true
+      "url": "https://web3.career/backend-jobs",
+      "enabled": true,
+      "type": "web3_career",
+      "max_pages": 50,
+      "urls": [
+        {
+          "id": "backend-jobs",
+          "label": "Backend",
+          "url": "https://web3.career/backend-jobs",
+          "enabled": true,
+          "max_pages": 50
+        },
+        {
+          "id": "blockchain-jobs",
+          "label": "Blockchain",
+          "url": "https://web3.career/blockchain-jobs",
+          "enabled": true,
+          "max_pages": 50
+        },
+        {
+          "id": "defi-jobs",
+          "label": "DeFi",
+          "url": "https://web3.career/defi-jobs",
+          "enabled": true,
+          "max_pages": 50
+        }
+      ]
     },
     {
       "id": "web3vacancy",
@@ -48,98 +73,98 @@
           "label": "Engineering",
           "url": "https://findweb3.com/jobs/engineering",
           "enabled": true,
-          "max_pages": 1,
+          "max_pages": 5,
           "pagination": "page_query",
           "page_param": "page",
           "stop_when_seen": true,
-          "use_browser": false,
-          "scroll_steps": 0,
+          "use_browser": true,
+          "scroll_steps": 10,
           "link_include": "/job/",
-          "link_exclude": ""
+          "link_exclude": "/jobs/"
         },
         {
           "id": "nft",
           "label": "Nft",
           "url": "https://findweb3.com/jobs/nft",
           "enabled": true,
-          "max_pages": 1,
+          "max_pages": 5,
           "pagination": "page_query",
           "page_param": "page",
           "stop_when_seen": true,
-          "use_browser": false,
-          "scroll_steps": 0,
+          "use_browser": true,
+          "scroll_steps": 10,
           "link_include": "/job/",
-          "link_exclude": ""
+          "link_exclude": "/jobs/"
         },
         {
           "id": "dao",
           "label": "Dao",
           "url": "https://findweb3.com/jobs/dao",
           "enabled": true,
-          "max_pages": 1,
+          "max_pages": 5,
           "pagination": "page_query",
           "page_param": "page",
           "stop_when_seen": true,
-          "use_browser": false,
-          "scroll_steps": 0,
+          "use_browser": true,
+          "scroll_steps": 10,
           "link_include": "/job/",
-          "link_exclude": ""
+          "link_exclude": "/jobs/"
         },
         {
           "id": "metaverse",
           "label": "Metaverse",
           "url": "https://findweb3.com/jobs/metaverse",
           "enabled": true,
-          "max_pages": 1,
+          "max_pages": 5,
           "pagination": "page_query",
           "page_param": "page",
           "stop_when_seen": true,
-          "use_browser": false,
-          "scroll_steps": 0,
+          "use_browser": true,
+          "scroll_steps": 10,
           "link_include": "/job/",
-          "link_exclude": ""
+          "link_exclude": "/jobs/"
         },
         {
           "id": "crypto",
           "label": "Crypto",
           "url": "https://findweb3.com/jobs/crypto",
           "enabled": true,
-          "max_pages": 1,
+          "max_pages": 5,
           "pagination": "page_query",
           "page_param": "page",
           "stop_when_seen": true,
-          "use_browser": false,
-          "scroll_steps": 0,
+          "use_browser": true,
+          "scroll_steps": 10,
           "link_include": "/job/",
-          "link_exclude": ""
+          "link_exclude": "/jobs/"
         },
         {
           "id": "gaming",
           "label": "Gaming",
           "url": "https://findweb3.com/jobs/gaming",
           "enabled": true,
-          "max_pages": 1,
+          "max_pages": 5,
           "pagination": "page_query",
           "page_param": "page",
           "stop_when_seen": true,
-          "use_browser": false,
-          "scroll_steps": 0,
+          "use_browser": true,
+          "scroll_steps": 10,
           "link_include": "/job/",
-          "link_exclude": ""
+          "link_exclude": "/jobs/"
         },
         {
           "id": "blockchain",
           "label": "Blockchain",
           "url": "https://findweb3.com/jobs/blockchain",
           "enabled": true,
-          "max_pages": 1,
+          "max_pages": 5,
           "pagination": "page_query",
           "page_param": "page",
           "stop_when_seen": true,
-          "use_browser": false,
-          "scroll_steps": 0,
+          "use_browser": true,
+          "scroll_steps": 10,
           "link_include": "/job/",
-          "link_exclude": ""
+          "link_exclude": "/jobs/"
         }
       ]
     },
@@ -304,65 +329,81 @@
     {
       "id": "sailonchain",
       "company": "SailOnchain",
-      "url": "https://sailonchain.com/jobs/category/engineering",
+      "url": "https://sailonchain.com/?q=backend&location=india",
       "enabled": true,
       "type": "generic_html",
       "urls": [
         {
-          "id": "engineering",
-          "label": "Engineering",
-          "url": "https://sailonchain.com/jobs/category/engineering",
+          "id": "python-india",
+          "label": "Python · India",
+          "url": "https://sailonchain.com/?q=Python&location=india",
           "enabled": true,
-          "max_pages": 3,
-          "pagination": "page_query",
-          "page_param": "page",
+          "max_pages": 1,
           "stop_when_seen": true,
-          "use_browser": false,
-          "scroll_steps": 0,
+          "use_browser": true,
+          "scroll_steps": 12,
           "link_include": "/jobs/",
-          "link_exclude": "/jobs/category/marketing,/jobs/category/product-management,/jobs/category/business-development,/jobs/location/,/jobs/level/,/jobs/skill/"
+          "link_exclude": "/jobs/category/,/jobs/location/,/jobs/level/,/jobs/skill/"
         },
         {
-          "id": "solidity",
-          "label": "Solidity",
-          "url": "https://sailonchain.com/jobs/skill/solidity",
+          "id": "python-remote",
+          "label": "Python · Remote",
+          "url": "https://sailonchain.com/?q=Python&location=remote",
           "enabled": true,
-          "max_pages": 3,
-          "pagination": "page_query",
-          "page_param": "page",
+          "max_pages": 1,
           "stop_when_seen": true,
-          "use_browser": false,
-          "scroll_steps": 0,
+          "use_browser": true,
+          "scroll_steps": 12,
           "link_include": "/jobs/",
-          "link_exclude": "/jobs/category/marketing,/jobs/category/product-management,/jobs/category/business-development,/jobs/location/,/jobs/level/,/jobs/skill/"
+          "link_exclude": "/jobs/category/,/jobs/location/,/jobs/level/,/jobs/skill/"
         },
         {
-          "id": "rust",
-          "label": "Rust",
-          "url": "https://sailonchain.com/jobs/skill/rust",
+          "id": "backend-india",
+          "label": "Backend · India",
+          "url": "https://sailonchain.com/?q=backend&location=india",
           "enabled": true,
-          "max_pages": 3,
-          "pagination": "page_query",
-          "page_param": "page",
+          "max_pages": 1,
           "stop_when_seen": true,
-          "use_browser": false,
-          "scroll_steps": 0,
+          "use_browser": true,
+          "scroll_steps": 12,
           "link_include": "/jobs/",
-          "link_exclude": "/jobs/category/marketing,/jobs/category/product-management,/jobs/category/business-development,/jobs/location/,/jobs/level/,/jobs/skill/"
+          "link_exclude": "/jobs/category/,/jobs/location/,/jobs/level/,/jobs/skill/"
         },
         {
-          "id": "defi",
-          "label": "DeFi",
-          "url": "https://sailonchain.com/jobs/skill/defi",
+          "id": "backend-remote",
+          "label": "Backend · Remote",
+          "url": "https://sailonchain.com/?q=backend&location=remote",
           "enabled": true,
-          "max_pages": 3,
-          "pagination": "page_query",
-          "page_param": "page",
+          "max_pages": 1,
           "stop_when_seen": true,
-          "use_browser": false,
-          "scroll_steps": 0,
+          "use_browser": true,
+          "scroll_steps": 12,
           "link_include": "/jobs/",
-          "link_exclude": "/jobs/category/marketing,/jobs/category/product-management,/jobs/category/business-development,/jobs/location/,/jobs/level/,/jobs/skill/"
+          "link_exclude": "/jobs/category/,/jobs/location/,/jobs/level/,/jobs/skill/"
+        },
+        {
+          "id": "defi-engineer-india",
+          "label": "DeFi engineer · India",
+          "url": "https://sailonchain.com/?q=defi+engineer&location=india",
+          "enabled": true,
+          "max_pages": 1,
+          "stop_when_seen": true,
+          "use_browser": true,
+          "scroll_steps": 12,
+          "link_include": "/jobs/",
+          "link_exclude": "/jobs/category/,/jobs/location/,/jobs/level/,/jobs/skill/"
+        },
+        {
+          "id": "defi-engineer-remote",
+          "label": "DeFi engineer · Remote",
+          "url": "https://sailonchain.com/?q=defi+engineer&location=remote",
+          "enabled": true,
+          "max_pages": 1,
+          "stop_when_seen": true,
+          "use_browser": true,
+          "scroll_steps": 12,
+          "link_include": "/jobs/",
+          "link_exclude": "/jobs/category/,/jobs/location/,/jobs/level/,/jobs/skill/"
         }
       ]
     },

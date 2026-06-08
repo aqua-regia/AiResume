@@ -7,7 +7,12 @@ import threading
 import time
 from typing import Any
 
-from app.database import list_discovered_jobs_for_analysis, update_discovered_status
+from app.database import (
+    discovered_job_has_analysis,
+    discovered_job_has_extract,
+    list_discovered_jobs_for_analysis,
+    update_discovered_status,
+)
 from app.services.ai_service import ai_enabled, get_ai_service
 from app.services.discovered_jobs import upsert_discovered_from_payload
 from app.services.discovered_skip import save_skipped_discovered
@@ -110,6 +115,10 @@ def _process_one(row: dict[str, Any]) -> None:
         return
 
     try:
+        if discovered_job_has_analysis(row):
+            _inc("skipped")
+            return
+
         if pre_llm_title_gate_enabled():
             ok_gate, skip_reason = pre_llm_title_passes(
                 title,
@@ -134,7 +143,7 @@ def _process_one(row: dict[str, Any]) -> None:
 
         jd_text = (row.get("jd_text") or "").strip()
         profile = row.get("job_profile") or {}
-        if _needs_details(jd_text, profile):
+        if _needs_details(jd_text, profile) and not discovered_job_has_extract(row):
             fetched = fetch_job_from_url(
                 link,
                 usage_meta=usage_meta(

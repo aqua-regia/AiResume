@@ -314,11 +314,81 @@ def _discovered_row_to_dict(row: sqlite3.Row | None) -> dict[str, Any] | None:
     return d
 
 
+def discovered_job_has_analysis(row: dict[str, Any] | None) -> bool:
+    """True when JD vs resume analysis already exists (skip repeat LLM analyze)."""
+    if not row:
+        return False
+    analysis = row.get("analysis")
+    if isinstance(analysis, dict) and (
+        analysis.get("fit") or analysis.get("sections") or analysis.get("summary")
+    ):
+        return True
+    if int(row.get("match_score") or 0) > 0 and (row.get("status") or "") == "analyzed":
+        return True
+    return False
+
+
+def discovered_job_has_extract(row: dict[str, Any] | None) -> bool:
+    """True when full page extract / profile already stored (skip repeat extract_job)."""
+    if not row:
+        return False
+    status = (row.get("status") or "").strip().lower()
+    if status in ("fetched", "analyzed", "applied"):
+        return True
+    jd = (row.get("jd_text") or "").strip()
+    profile = row.get("job_profile") if isinstance(row.get("job_profile"), dict) else {}
+    if len(jd) >= 200:
+        return True
+    if len(jd) >= 80 and any(
+        profile.get(k)
+        for k in (
+            "must_have_skills",
+            "hard_requirements",
+            "responsibilities_specific",
+            "languages",
+        )
+    ):
+        return True
+    return False
+
+
 def upsert_discovered_job(doc: dict[str, Any]) -> dict[str, Any]:
     key = doc["job_link_key"]
     now = _utc_now()
     existing = get_discovered_job(key)
     discovered_at = existing["discovered_at"] if existing else now
+
+    incoming_analysis = doc.get("analysis")
+    if existing and (incoming_analysis is None or incoming_analysis == {}):
+        if discovered_job_has_analysis(existing):
+            doc = {
+                **doc,
+                "analysis": existing.get("analysis") or {},
+                "match_score": existing.get("match_score") or 0,
+                "match_label": existing.get("match_label") or "",
+                "match_tone": existing.get("match_tone") or "ok",
+            }
+    incoming_jd = (doc.get("jd_text") or "").strip()
+    existing_jd = (existing.get("jd_text") or "").strip() if existing else ""
+    if existing and len(incoming_jd) < len(existing_jd):
+        doc["jd_text"] = existing_jd
+    incoming_profile = doc.get("job_profile") if isinstance(doc.get("job_profile"), dict) else {}
+    existing_profile = (
+        existing.get("job_profile") if isinstance(existing.get("job_profile"), dict) else {}
+    )
+    if existing and not incoming_profile and existing_profile:
+        doc["job_profile"] = existing_profile
+
+    status = doc.get("status", "discovered")
+    if existing:
+        prev_status = (existing.get("status") or "").strip().lower()
+        if prev_status in ("analyzed", "applied", "skipped_llm") and status in (
+            "discovered",
+            "fetched",
+            "analyzing",
+        ):
+            status = existing.get("status") or status
+
     fields = {
         "job_link": doc.get("job_link"),
         "company": doc.get("company", ""),
@@ -336,7 +406,7 @@ def upsert_discovered_job(doc: dict[str, Any]) -> dict[str, Any]:
         "keywords_json": json.dumps(doc.get("keywords_for_resume") or []),
         "must_have_skills_json": json.dumps(doc.get("must_have_skills") or []),
         "languages_json": json.dumps(doc.get("languages") or []),
-        "status": doc.get("status", "discovered"),
+        "status": status,
         "posted_at": doc.get("posted_at") or (existing or {}).get("posted_at", ""),
         "source_board": doc.get("source_board")
         or (existing or {}).get("source_board", ""),
@@ -476,7 +546,8 @@ def list_discovered_jobs_for_analysis(limit: int = 10) -> list[dict[str, Any]]:
             SELECT * FROM discovered_jobs
             WHERE (reaction IS NULL OR reaction NOT IN ('disliked', 'applied'))
               AND (analysis_json IS NULL OR analysis_json = '' OR analysis_json = '{}')
-              AND status NOT IN ('analyzing', 'analysis_failed', 'skipped_llm')
+              AND status NOT IN ('analyzing', 'analysis_failed', 'skipped_llm', 'analyzed')
+              AND (match_score IS NULL OR match_score = 0)
             ORDER BY
               CASE WHEN reaction = 'liked' THEN 0 ELSE 1 END,
               updated_at ASC
@@ -511,12 +582,7 @@ def discovered_job_exists(job_link_key: str) -> bool:
 
 def discovered_job_has_score(job_link_key: str) -> bool:
     """True if job was already scored (skip on re-crawl when CRAWL_SKIP_EXISTING=1)."""
-    with get_conn() as conn:
-        row = conn.execute(
-            "SELECT match_score FROM discovered_jobs WHERE job_link_key = ?",
-            (job_link_key,),
-        ).fetchone()
-    return row is not None and (row[0] or 0) > 0
+    return discovered_job_has_analysis(get_discovered_job(job_link_key))
 
 
 def update_discovered_status(job_link_key: str, status: str) -> None:
@@ -729,9 +795,20 @@ _DISCOVERED_HAS_ANALYSIS = (
 )
 
 
+def _board_metrics_group_expr(column: str = "source_board") -> str:
+    """Collapse crawl URL seeds (e.g. ``Board · Engineering``) into one board row."""
+    trimmed = f"COALESCE(NULLIF(TRIM({column}), ''), '(unknown)')"
+    sep = " · "
+    return (
+        f"CASE WHEN INSTR({trimmed}, '{sep}') > 0 "
+        f"THEN TRIM(SUBSTR({trimmed}, 1, INSTR({trimmed}, '{sep}') - 1)) "
+        f"ELSE {trimmed} END"
+    )
+
+
 def query_discovered_jobs_by_board() -> dict[str, Any]:
     """Per crawl board: detected jobs and pipeline counts for the Metrics tab."""
-    board_expr = "COALESCE(NULLIF(TRIM(source_board), ''), '(unknown)')"
+    board_expr = _board_metrics_group_expr("source_board")
     counts_sql = f"""
         COUNT(*) AS total,
         SUM(CASE WHEN reaction = 'liked' THEN 1 ELSE 0 END) AS liked,

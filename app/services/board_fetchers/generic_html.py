@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 
 from app.database import get_all_discovered_job_keys
 from app.services.board_fetchers.common import (
@@ -41,8 +41,66 @@ def _page_url(base_url: str, page: int, page_param: str = "page") -> str:
 def _default_max_pages(url: str, page_param: str = "page") -> int:
     if "{page}" in url:
         return 10
+    host = (urlparse(url).netloc or "").lower()
+    if "findweb3.com" in host:
+        return 5
     query = dict(parse_qsl(urlparse(url).query, keep_blank_values=True))
     return 10 if page_param in query else 1
+
+
+FINDWEB3_JOB_ANCHOR = re.compile(
+    r'<a[^>]+href="(/job/rec[a-zA-Z0-9]+)"[^>]*>(.*?)</a>',
+    re.I | re.S,
+)
+FINDWEB3_POSTED_RE = re.compile(
+    r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}\b",
+    re.I,
+)
+
+
+def _is_findweb3_listing(url: str) -> bool:
+    return "findweb3.com" in (urlparse(url).netloc or "").lower()
+
+
+def _title_from_findweb3_card(raw_html: str) -> str:
+    text = strip_html(raw_html)
+    text = re.sub(r"\s+", " ", text).strip()
+    text = FINDWEB3_POSTED_RE.sub("", text)
+    text = re.sub(r"\bRemote(?:\s*-\s*[^$]+)?\b", "", text, flags=re.I)
+    text = re.sub(r"\$[\d.,]+K?(?:\s*–\s*\$[\d.,]+K?)?", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def findweb3_job_links(html: str, base_url: str) -> list[tuple[str, str]]:
+    """Parse job cards from FindWeb3 category grids (/job/rec… links)."""
+    out: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for rel, inner in FINDWEB3_JOB_ANCHOR.findall(html):
+        link = urljoin(base_url, rel)
+        if link in seen:
+            continue
+        title = _title_from_findweb3_card(inner)
+        if not title or len(title) < 6:
+            continue
+        seen.add(link)
+        out.append((link, title))
+    return out
+
+
+def _listing_job_links(
+    html: str,
+    base_url: str,
+    *,
+    include: tuple[str, ...] = (),
+    exclude: tuple[str, ...] = (),
+) -> list[tuple[str, str]]:
+    if _is_findweb3_listing(base_url):
+        return [
+            (url, title)
+            for url, title in findweb3_job_links(html, base_url)
+            if title_matches_backend(title)
+        ]
+    return generic_job_links(html, base_url, include=include, exclude=exclude)
 
 
 def _text(el: ET.Element, name: str) -> str:
@@ -173,7 +231,7 @@ def _fetch_html_seed(source: dict[str, Any], seed: dict[str, Any]) -> list[dict[
         batch = []
         hit_existing = False
         for scan_url, scan_html in _html_pages_to_scan(source, seed, url, html):
-            for link, title in generic_job_links(
+            for link, title in _listing_job_links(
                 scan_html,
                 scan_url,
                 include=include,

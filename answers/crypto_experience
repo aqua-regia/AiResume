@@ -1,8 +1,12 @@
-I have 8 years of experience in crypto and Web3. I have contributed to several crypto products as 
-a key engineer—including a crypto exchange aggregator, a high-frequency crypto exchange, 
-custodial wallet solutions, private key management for millions of customers, 
-blockchain node management across 25+ blockchains, blockchain indexing using GraphQL, 
-and payment processing.
+I have 8 years of experience building crypto and Web3 backend systems.
 
-More recently, I have been working on using stablecoins to solve instant cross-border 
-settlements on-chain.
+As a founding engineer at CoinSwitch (one of India’s largest crypto exchanges, 25M+ registered users), I helped scale the platform from 0 to 10M users in roughly two years. 
+I built core trading and execution, the ledger, custodial wallets, and private key management at global scale; 
+ran blockchain nodes and listings for 300+ assets across 25+ chains; and owned production on AWS through rapid growth. 
+I also worked on blockchain indexing (GraphQL), payment processing, and a crypto exchange aggregator.
+
+I was an early engineer at Kelp, where I helped the protocol reach $2B+ TVL—integrating 27+ Layer 2 networks and 150+ DeFi protocols, 
+building indexing and user-position logic, and running on-chain distribution to 400k+ users.
+
+More recently, I have been working on stablecoin-based instant cross-border settlement and trade finance, 
+with on-chain liquidity and sustainable yields for liquidity providers.

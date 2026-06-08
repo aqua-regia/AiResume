@@ -102,7 +102,9 @@ def fetch_rendered_page(url: str, *, scroll_steps: int = 0) -> tuple[str, str]:
             page = context.new_page()
             page.goto(url, wait_until="domcontentloaded", timeout=_BROWSER_TIMEOUT_MS)
             _wait_for_job_content(page)
-            _scroll_page(page, scroll_steps)
+            if scroll_steps > 0:
+                _wait_for_listing_links(page, url)
+            _scroll_page(page, scroll_steps, url)
             html = page.content()
             visible = _extract_visible_text(page)
         except Exception as e:
@@ -117,13 +119,76 @@ def fetch_rendered_page(url: str, *, scroll_steps: int = 0) -> tuple[str, str]:
     return html, visible[:_MAX_RENDERED_TEXT]
 
 
-def _scroll_page(page: Any, scroll_steps: int) -> None:
-    for _ in range(max(0, scroll_steps)):
+def _scroll_page(page: Any, scroll_steps: int, page_url: str = "") -> None:
+    """Scroll to trigger infinite-load listing pages; stop when no new job links appear."""
+    if scroll_steps <= 0:
+        return
+    stale = 0
+    prev_count = _count_listing_job_links(page, page_url)
+    for _ in range(scroll_steps):
         try:
             page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-            page.wait_for_timeout(900)
+            page.wait_for_timeout(1200)
+            page.evaluate("window.scrollBy(0, -300)")
+            page.wait_for_timeout(400)
+            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            page.wait_for_timeout(1000)
+            count = _count_listing_job_links(page, page_url)
+            if count <= prev_count:
+                stale += 1
+                if stale >= 3:
+                    break
+            else:
+                stale = 0
+                prev_count = count
         except Exception:
             return
+
+
+def _count_listing_job_links(page: Any, page_url: str = "") -> int:
+    try:
+        return int(
+            page.evaluate(
+                """() => {
+                  const host = location.hostname.toLowerCase();
+                  const seen = new Set();
+                  for (const a of document.querySelectorAll('a[href]')) {
+                    try {
+                      const p = new URL(a.href, location.origin).pathname;
+                      if (host.includes('findweb3.com')) {
+                        if (/^\\/job\\/rec[a-zA-Z0-9]+$/.test(p)) seen.add(p);
+                        continue;
+                      }
+                      const bad = /\\/jobs\\/(category|skill|level|location)\\//;
+                      if (!p.startsWith('/jobs/') || bad.test(p)) continue;
+                      const parts = p.split('/').filter(Boolean);
+                      if (parts.length < 2) continue;
+                      seen.add(p);
+                    } catch (_) {}
+                  }
+                  return seen.size;
+                }"""
+            )
+            or 0
+        )
+    except Exception:
+        return 0
+
+
+def _wait_for_listing_links(page: Any, page_url: str = "") -> None:
+    host = (urlparse(page_url).netloc or "").lower()
+    selectors = (
+        ("a[href*='/job/rec']", "main a[href*='/job/']")
+        if "findweb3.com" in host
+        else ("a[href*='/jobs/']",)
+    )
+    for sel in selectors:
+        try:
+            page.wait_for_selector(sel, timeout=12_000)
+            page.wait_for_timeout(800)
+            return
+        except Exception:
+            continue
 
 
 def _wait_for_job_content(page: Any) -> None:

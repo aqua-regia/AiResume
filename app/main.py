@@ -17,6 +17,8 @@ from pydantic import BaseModel, Field
 from app.database import (
     clear_all_data,
     discover_bucket_counts,
+    discovered_job_has_analysis,
+    discovered_job_has_extract,
     get_application,
     get_application_by_job_link_key,
     get_discovered_job,
@@ -606,6 +608,42 @@ async def analyze(req: AnalyzeRequest) -> dict[str, Any]:
     slug, link_key = _resolve_slug_and_key(
         req.job_link, req.company, req.role_title
     )
+    existing_app = get_application_by_job_link_key(link_key) or get_application(slug)
+    if existing_app and existing_app.get("analysis_json"):
+        analysis = existing_app["analysis_json"]
+        if isinstance(analysis, dict) and analysis.get("fit"):
+            return {
+                "slug": slug,
+                "job_link_key": link_key,
+                "analysis": analysis,
+                "application": existing_app,
+                "cached": True,
+                "saved_to_to_apply": False,
+            }
+    discover_row = get_discovered_job(link_key)
+    if discover_row and discovered_job_has_analysis(discover_row):
+        analysis = discover_row.get("analysis") or {}
+        app_row = existing_app or upsert_application(
+            {
+                "slug": slug,
+                "job_link_key": link_key,
+                "company": req.company,
+                "role_title": req.role_title,
+                "job_link": normalize_job_link(req.job_link) if req.job_link else req.job_link,
+                "jd_text": req.jd_text,
+                "analysis": analysis,
+                "status": "analyzed",
+            }
+        )
+        return {
+            "slug": slug,
+            "job_link_key": link_key,
+            "analysis": analysis,
+            "application": app_row,
+            "cached": True,
+            "saved_to_to_apply": False,
+        }
+
     from app.services.llm_usage import usage_meta
 
     try:
@@ -912,6 +950,13 @@ async def discover_job_fetch(job_link_key: str) -> dict[str, Any]:
     link = row.get("job_link") or ""
     if not link:
         raise HTTPException(400, "job has no link")
+    if discovered_job_has_extract(row):
+        return {
+            "ok": True,
+            "cached": True,
+            "job": row,
+            "status_message": "Already fetched — skipped LLM extract",
+        }
     from app.services.llm_usage import usage_meta
 
     company_row = row.get("company") or ""
@@ -965,6 +1010,13 @@ async def discover_job_analyze(job_link_key: str) -> dict[str, Any]:
     row = get_discovered_job(job_link_key)
     if not row:
         raise HTTPException(404, "not found")
+    if discovered_job_has_analysis(row):
+        return {
+            "ok": True,
+            "cached": True,
+            "analysis": row.get("analysis") or {},
+            "job": row,
+        }
     jd_text = (row.get("jd_text") or "").strip()
     if len(jd_text) < 20:
         raise HTTPException(400, "JD too short — use Fetch details first")

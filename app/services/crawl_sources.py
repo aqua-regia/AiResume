@@ -141,12 +141,18 @@ def _infer_link_include(url: str) -> str:
         return "/jobs/"
     if "laborx.com" in host:
         return "/vacancies/"
+    if "findweb3.com" in host:
+        return "/job/"
     return ""
 
 
 def _infer_use_browser(url: str) -> bool:
     host = (urlparse(url).netloc or "").lower()
-    return "laborx.com" in host
+    return (
+        "laborx.com" in host
+        or "sailonchain.com" in host
+        or "findweb3.com" in host
+    )
 
 
 def _keyword_variants(seed: dict[str, Any]) -> list[dict[str, Any]]:
@@ -255,7 +261,7 @@ def _normalize_url_seed(seed: dict[str, Any], idx: int = 1) -> dict[str, Any]:
         "page_param": page_param,
         "stop_when_seen": bool(seed.get("stop_when_seen", True)),
         "use_browser": bool(seed.get("use_browser", _infer_use_browser(url))),
-        "scroll_steps": int(seed.get("scroll_steps") or (4 if _infer_use_browser(url) else 0)),
+        "scroll_steps": int(seed.get("scroll_steps") or (12 if _infer_use_browser(url) else 0)),
     }
     out["link_include"] = str(seed.get("link_include") or _infer_link_include(url))
     if seed.get("link_exclude") is not None:
