@@ -52,3 +52,5 @@ Edit in the **Prompts** tab or on disk. See [`prompts/README.md`](prompts/README
 - **`data/app.db`** — discovered jobs and applications (SQLite)
 
 
+
+
