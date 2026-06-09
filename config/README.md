@@ -50,5 +50,3 @@ Edit in the **Prompts** tab or on disk. See [`prompts/README.md`](prompts/README
 - **`.env`** — API keys and runtime flags (repo root)
 - **`applications/`**, **`cover-letter/`** — application tracking and PDFs
 - **`data/app.db`** — discovered jobs and applications (SQLite)
-
-
